@@ -58,7 +58,7 @@ Answering this question required getting answers to the questions listed below. 
                 1. a transaction is popped off the backstack and either an `add` or `replace` operation is reversed on a fragment that is now no longer referenced by the backstack.
 1. [Is it safe to reuse a fragment from the backstack?](#is-it-safe-to-reuse-a-fragment-from-the-backstack)
     * fragments referenced by transactions on the backstack are only found in the `mActive` fragment list in the fragment manager.
-    *
+    * reusing a fragment from the backstack appears to be safe because of the conditions that must be met for a fragment to be removed from the `mActive` list.
 
 #### Fragment Lookup
 First, it's important to understand what `fragmentManager.findFragmentByTag()` actually does.
