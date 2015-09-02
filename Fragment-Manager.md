@@ -29,13 +29,44 @@ See below for the [rationale behind the suggested approach](#rationale-behind-su
 Answering this question required getting answers to the questions listed below.  Questions below are best read in the order listed.
 
 1. [What does findFragmentById do?](#fragment-lookup)
+    * Searches through all fragments in an activity by tag and returns the first match.
+    * This function first searches through all fragments that have been added and are still added to the activity.
+        * This initial search looks through the `mAdded` fragment list.
+    * Then it searches through all fragments that are sitting in the backstack if no match is found.
+        * This subsequent search looks through the `mActive` fragment list.
 1. [What are the mAdded and mActive lists?](#madded-and-mactive-fragment-lists)
+    * **mAdded**:
+        * Contains fragments that have been added and not removed or detached from the activity.
+        * These fragments are privileged in the sense that they can:
+            * Respond to events such as:
+                * low memory events
+                * configuration changes
+            * Display custom menus and respond to menu item selections.
+    * **mActive**:
+        * A superset of `mAdded` that includes all fragments referenced by any `FragmenTransaction` objects in the backstack.
+        * Fragments that are **NOT** in `mAdded` will not be able to respond to events or display custom menus.
+    * **What events modify these two fragment lists?**
+        * `mAdded`
+            * a fragment is added to this list if the fragment is added to the activity.
+            * a fragment is removed from this list if:
+                1. the fragment is removed from the activity.
+                1. the fragment is detached from the activity.
+        * `mActive`
+            * a fragment is added to this list if the fragment is added to the activity.
+            * a fragment is removed from this list *ONLY* under the following two scenarios:
+                1. it has been removed from the activity and is **NOT** in the backstack.
+                1. a transaction is popped off the backstack and either an `add` or `replace` operation is reversed on a fragment that is now no longer referenced by the backstack.
+1. [Is it safe to reuse a fragment from the backstack](#is-it-safe-to-reuse-a-fragment-from-the-backstack)
 
 #### Fragment Lookup
 First, it's important to understand what `fragmentManager.findFragmentByTag()` actually does.
+
 1. `mAdded` and `mActive` are of type `ArrayList<Fragment>` and are member variables in `FragmentManager`.
-1. Searches for a fragment with a matching tag in reverse order in member variable `mAdded`.
+1. The function first searches for a fragment with a matching tag in reverse order in member variable `mAdded`.
 1. If no fragment is found it searches `mActive` in the same way.
+1. Returns the first encountered match.
+
+The reverse order searching is an attempt to cut down on the run time since it's most likely that more recently added fragments are in higher demand than fragments introduced a while ago.
 
 Here's the source from [FragmentManager.java](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentManager.java#L1341):
 
@@ -63,5 +94,16 @@ Here's the source from [FragmentManager.java](https://github.com/android/platfor
     }
 ```
 
-
 #### mAdded and mActive Fragment Lists
+With an understanding of what `findFragmentByTag()`, it's unclear exactly what `mAdded` and `mActive` are.
+
+At a high level:
+* `mAdded`
+* `mActive`
+
+Understanding how
+**UNDER PROGRESS**
+
+#### Is it safe to reuse a fragment from the backstack?
+
+**UNDER PROGRESS**
