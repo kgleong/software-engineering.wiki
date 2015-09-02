@@ -53,9 +53,8 @@ Answering this question required getting answers to the questions listed below. 
                 1. the fragment is detached from the activity.
         * `mActive`
             * a fragment is added to this list if the fragment is added to the activity.
-            * a fragment is removed from this list *ONLY* under the following two scenarios:
-                1. it has been removed from the activity and is **NOT** in the backstack.
-                1. a transaction is popped off the backstack and either an `add` or `replace` operation is reversed on a fragment that is now no longer referenced by the backstack.
+            * a fragment is removed from this list **ONLY** under the following scenario:
+                * it is removed from the activity when it is **NOT** in the backstack.
 1. [Is it safe to reuse a fragment from the backstack?](#is-it-safe-to-reuse-a-fragment-from-the-backstack)
     * fragments referenced by transactions on the backstack are only found in the `mActive` fragment list in the fragment manager.
     * reusing a fragment from the backstack appears to be safe because of the conditions that must be met for a fragment to be removed from the `mActive` list.
@@ -101,6 +100,8 @@ Here's the source from [FragmentManager.java](https://github.com/android/platfor
 
 There is little documentation on the purpose of these two fields, so understanding exactly what they are and what they do requires a deep look at the `FragmentManager` and `FragmentTransaction` classes.
 
+An overview of these two lists was posted as a [response to a Stack Overflow question](http://stackoverflow.com/a/32348503/603960)
+
 ##### mAdded
 * **Overview**
 
@@ -112,12 +113,16 @@ There is little documentation on the purpose of these two fields, so understandi
 * **Overview**
 
 * **Purpose**
+The `mActive`
 
 * **Events that update mActive**
 
 ##### Supporting Documentation
 
 **UNDER PROGRESS**
+
+#### fragmentManager.moveToState()
+The `fragmentManager.moveToState()` method is the most important method when dealing with fragment state changes.
 
 #### Is it safe to reuse a fragment from the backstack?
 
