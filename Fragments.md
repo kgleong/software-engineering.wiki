@@ -7,7 +7,7 @@
 
 Here's a look at the call chain:
 
-In `FragmentActivity`, which is the support library base Activity class:
+In **FragmentActivity**, which is the support library base activity class:
 * any call to `onSaveInstanceState()` triggers a call to the activity's fragment manager to save the state for all of the fragments in this activity.
 
 ```java
@@ -24,7 +24,7 @@ In `FragmentActivity`, which is the support library base Activity class:
     }
 ```
 
-In `FragmentManagerImpl`, which is the concrete `FragmentManager` class that manages fragments for all `FragmentActivity` instances:
+In **FragmentManagerImpl**, which is the concrete `FragmentManager` class that manages fragments for all `FragmentActivity` instances:
 * It's important to note that every fragment manager has a `mActive` field that is of type `ArrayList<Fragment>`. 
   * This is a list of all fragments in the associated activity.  A fragment manager is associated with only a single activity.
 
