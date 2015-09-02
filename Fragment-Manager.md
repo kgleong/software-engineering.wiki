@@ -97,23 +97,23 @@ Here's the source from [FragmentManager.java](https://github.com/android/platfor
 ```
 
 #### mAdded and mActive Fragment Lists
-`mAdded` and `mActive` are member variables of `FragmentManager` instances.  There is little documentation on the purpose of these two fields, so understanding exactly what they are and what they do requires a deep look at the `FragmentManager` and `FragmentTransaction` classes.
+`mAdded` and `mActive` are member variables of `FragmentManager` instances and are of type `ArrayList<Fragment>`.
+
+There is little documentation on the purpose of these two fields, so understanding exactly what they are and what they do requires a deep look at the `FragmentManager` and `FragmentTransaction` classes.
 
 ##### mAdded
-**Overview**
+* **Overview**
 
-**Purpose**
+* **Purpose**
 
-**Events that update mAdded**
-
+* **Events that update mAdded**
 
 ##### mActive
-**Overview**
+* **Overview**
 
-**Purpose**
+* **Purpose**
 
-**Events that update mActive**
-
+* **Events that update mActive**
 
 ##### Supporting Documentation
 
