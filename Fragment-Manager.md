@@ -23,9 +23,11 @@
 * I have not done a complete review of the Android framework to rule out any gotchas that may occur from following this approach.
 * Hence, the "**_appears_**" caveat.  It might help to look at `FragmentPageAdapter` to see how this is handled, but I suspect that it probably does use the lookup function mentioned above.
 
-See below for the [rationale behind the suggested approach](#rationale-behind-the-suggested-approache)
+See below for the [rationale behind the suggested approach](#rationale-behind-the-suggested-approach)
 
 ### Rationale behind suggested approach
+Answering this question required getting answers to the questions listed below.  Questions below are best read in the order listed.
+
 * [What does findFragmentById do?](#fragment-lookup)
 * [What are the mAdded and mActive lists](#madded-and-mactive-fragment-lists)
 
