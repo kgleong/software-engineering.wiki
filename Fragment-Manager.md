@@ -28,7 +28,7 @@ See below for the [rationale behind the suggested approach](#rationale-behind-su
 ### Rationale behind suggested approach
 Answering this question required getting answers to the questions listed below.  Questions below are best read in the order listed.
 
-1. [What does findFragmentById do?](#fragment-lookup)
+1. [What does findFragmentByTag do?](#fragment-lookup)
     * Searches through all fragments in an activity by tag and returns the first match.
     * This function first searches through all fragments that have been added and are still added to the activity.
         * This initial search looks through the `mAdded` fragment list.
@@ -56,7 +56,9 @@ Answering this question required getting answers to the questions listed below. 
             * a fragment is removed from this list *ONLY* under the following two scenarios:
                 1. it has been removed from the activity and is **NOT** in the backstack.
                 1. a transaction is popped off the backstack and either an `add` or `replace` operation is reversed on a fragment that is now no longer referenced by the backstack.
-1. [Is it safe to reuse a fragment from the backstack](#is-it-safe-to-reuse-a-fragment-from-the-backstack)
+1. [Is it safe to reuse a fragment from the backstack?](#is-it-safe-to-reuse-a-fragment-from-the-backstack)
+    * fragments referenced by transactions on the backstack are only found in the `mActive` fragment list in the fragment manager.
+    *
 
 #### Fragment Lookup
 First, it's important to understand what `fragmentManager.findFragmentByTag()` actually does.
@@ -95,13 +97,26 @@ Here's the source from [FragmentManager.java](https://github.com/android/platfor
 ```
 
 #### mAdded and mActive Fragment Lists
-With an understanding of what `findFragmentByTag()`, it's unclear exactly what `mAdded` and `mActive` are.
+`mAdded` and `mActive` are member variables of `FragmentManager` instances.  There is little documentation on the purpose of these two fields, so understanding exactly what they are and what they do requires a deep look at the `FragmentManager` and `FragmentTransaction` classes.
 
-At a high level:
-* `mAdded`
-* `mActive`
+##### mAdded
+**Overview**
 
-Understanding how
+**Purpose**
+
+**Events that update mAdded**
+
+
+##### mActive
+**Overview**
+
+**Purpose**
+
+**Events that update mActive**
+
+
+##### Supporting Documentation
+
 **UNDER PROGRESS**
 
 #### Is it safe to reuse a fragment from the backstack?
