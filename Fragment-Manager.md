@@ -17,7 +17,7 @@
 
 **Answer**:
 * It **_appears_** to be safe to use the `findFragmentByTag` function in a fragment manager to retrieve fragment instances that can be reused.
-* `findFragmentByTag` searches through all fragments that are visible first, then looks through all other fragments, including those that are referenced by the backstack.
+* `findFragmentByTag` searches through all fragments that are still present within the activity, and if no match is found it searches through all fragments referenced by the backstack.
 
 **_NOTE_**:
 * I have not done a complete review of the Android framework to rule out any gotchas that may occur from following this approach.
