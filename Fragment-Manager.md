@@ -54,7 +54,6 @@ Answering this question required getting answers to the questions listed below. 
         * `mActive`
             * a fragment is added to this list if the fragment is added to the activity.
             * a fragment is removed from this list **ONLY** if the fragment is removed from an activity, and there are no longer any other references to it in the backstack.
-
 1. [What does the moveToState() method do?](#fragmentManagermoveToState)
     * This method is crucial to understanding fragment lifecycle states.
 1. [Is it safe to reuse a fragment from the backstack?](#is-it-safe-to-reuse-a-fragment-from-the-backstack)
