@@ -305,6 +305,7 @@ Below is an abbreviated version of the method from `FragmentManagerImpl` ([full 
             newState = Fragment.CREATED;
         }
         ...
+        // Fragment is moving forward in it's lifecycle state.
         if (f.mState < newState) {
             ...
             switch (f.mState) {
@@ -338,6 +339,7 @@ Below is an abbreviated version of the method from `FragmentManagerImpl` ([full 
                     }
             }
         }
+        // Fragment is moving backwards in lifecycle state.
         else if (f.mState > newState) {
             switch (f.mState) {
                 case Fragment.RESUMED:
