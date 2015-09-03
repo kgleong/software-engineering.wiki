@@ -58,7 +58,6 @@ Answering this question required getting answers to the questions listed below. 
 1. [What does the moveToState() method do?](#fragmentManagermoveToState)
     * This method is crucial to understanding fragment lifecycle states.
 1. [Is it safe to reuse a fragment from the backstack?](#is-it-safe-to-reuse-a-fragment-from-the-backstack)
-    * fragments referenced by transactions on the backstack are only found in the `mActive` fragment list in the fragment manager.
     * reusing a fragment from the backstack appears to be safe because of the conditions that must be met for a fragment to be removed from the `mActive` list.
 
 #### Fragment Lookup
@@ -164,51 +163,39 @@ See comments added in each code block.  All code snippets are from the [Android 
 #### fragmentManager.moveToState
 The `fragmentManager.moveToState()` method is an important method to understand because it handles all fragment state changes.
 
-**Fragment States**
-```java
-    // from Fragment
-
-    static final int INITIALIZING = 0;     // Not yet created.
-    static final int CREATED = 1;          // Created.
-    static final int ACTIVITY_CREATED = 2; // The activity has finished its creation.
-    static final int STOPPED = 3;          // Fully created, not started.
-    static final int STARTED = 4;          // Created and started, not resumed.
-    static final int RESUMED = 5;          // Created started and resumed.
-```
-
 Any `FragmentTransaction` action, such as `add`, `remove`, `detach`, etc., eventually calls this method to get the fragment into the correct state.
 
 Below are two method signatures that will be covered:
 
 1. `void moveToState(int newState, boolean always)`
     * This method attempts to move all fragments in `mActive` to `newState`.
-2. `void moveToState(Fragment f, int newState, int transit, int transitionStyle, boolean keepActive)`
+1. `void moveToState(Fragment f, int newState, int transit, int transitionStyle, boolean keepActive)`
     * Base method that all other `moveToState` method signatures eventually call.
     * Handles all fragment state changes and performs the following:
         * ensures state changes are valid and disallows invalid state changes.
         * ensures that state changes proceed through any intermediary states if necessary
         * performs any operations that are associated with changes in state.  E.g., creating view hierarchies and calling lifecycle callback methods.
 
-Here's the `moveToState()` method that does not pass in a specific fragment.
-
-In `FragmentManagerImpl`:
+Below is the first `moveToState()` method.   From `FragmentManagerImpl` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentManager.java#L1115)):
 
 ```java
-    // always is an override flag that forces execution if mCurState == newState.
+    // the "always" parameter is an override flag that forces execution if mCurState == newState.
     // usually false is passed in.
     void moveToState(int newState, boolean always) {
+
+        // See below for this method implementation.
         moveToState(newState, 0, 0, always);
     }
 
     void moveToState(int newState, int transit, int transitStyle, boolean always) {
         ...
-        // Call moveToState with all parameters on all fragments in the activity
+        // Moves all fragments in the activity (i.e., mActive) to newState.
         for (int i = 0; i < mActive.size(); i++) {
             Fragment f = mActive.get(i);
 
             if (f != null) {
-                // Last parameter specifies  whether the
-                // fragment should be kept in the mActive list.
+                // Last parameter specifies whether the
+                // fragment should be retained in the mActive list.
                 moveToState(f, newState, transit, transitStyle, false);
                 ...
             }
@@ -217,25 +204,35 @@ In `FragmentManagerImpl`:
     }
 ```
 
-This method is used by the host activity to bring all of its fragments to the correct state as the activity goes through its own lifecycle.  This is important when an activity's state is being restored by the operating system.
+this `moveToState(int newState, boolean always)` method is used by the host activity to bring all of its fragments to the correct state as the activity goes through its own lifecycle.  This is important when an activity's state is being restored by the operating system.
 
-In `FragmentActivity`:
+The code excerpt below shows the activity lifecycle methods `onCreate()` and `onStart()` from `FragmentActivity`, which is the base activity class for any activity.  Below it are the corresponding calls into the `FragmentManaer`, where the call to `moveToState()` is made.
+
+`onCreate()` has been included since this method restores the state of the activity's fragment manager as well.  Included in this restoration are the `mActive` and `mAdded` fragment lists discussed above.
+
+In `FragmentActivity` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentActivity.java#L25://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentActivity.java#L250)):
 
 ```java
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ...
         super.onCreate(savedInstanceState);
+
+        NonConfigurationInstances nc = (NonConfigurationInstances)
+                getLastNonConfigurationInstance();
         ...
         if (savedInstanceState != null) {
             Parcelable p = savedInstanceState.getParcelable(FRAGMENTS_TAG);
 
-            // restoreAllState() looks at the saved instance state and recreates
-            // the data in the FragmentManager.
+            // The mFragments field name is a bit misleading.  mFragments is actually the
+            // FragmentManager for this activity.
             //
-            // Notable Fragment lists in the FragmentManager that it restores are:
-            // mAdded
-            // mActive
+            // restoreAllState() looks at the saved instance state and restores the
+            // FragmentManager state into mFragments.
+            //
+            // Important fragment lists that are restored by restoreAllState():
+            // mFragments.mAdded
+            // mFragments.mActive
             mFragments.restoreAllState(p, nc != null ? nc.fragments : null);
         }
         // Puts all fragments into the CREATE state
@@ -255,7 +252,7 @@ In `FragmentActivity`:
     }
 ```
 
-And the corresponding `FragmentManager` calls, where you can see the call to `moveToState()`:
+And the corresponding __dispatch*__ `FragmentManager` calls, which call `moveToState()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentManager.java#L1922)):
 
 ```java
     public void dispatchCreate() {
@@ -276,6 +273,167 @@ And the corresponding `FragmentManager` calls, where you can see the call to `mo
     }
 ```
 
-#### Is it safe to reuse a fragment from the backstack?
+As mentioned above, this `moveToState` call loops through each fragment in `mFragments.mActive` and calls the base `moveToState` method that handles all fragment state changes.
 
-**UNDER PROGRESS**
+**Fragment States**
+```java
+    // from Fragment
+
+    static final int INITIALIZING = 0;     // Not yet created.
+    static final int CREATED = 1;          // Created.
+    static final int ACTIVITY_CREATED = 2; // The activity has finished its creation.
+    static final int STOPPED = 3;          // Fully created, not started.
+    static final int STARTED = 4;          // Created and started, not resumed.
+    static final int RESUMED = 5;          // Created started and resumed.
+```
+
+The signature for the base method is:
+* `void moveToState(Fragment f, int newState, int transit, int transitionStyle, boolean keepActive)`
+
+This is a lengthy method, but in summary it:
+* has two separate flows, one for when a fragment state is promoted (goes to a higher state value) and one when the state is demoted (goes to a lower state value).
+* ensures the fragment moves through each state on the way from the start to end state.
+* calls the appropriate fragment lifecycle callback methods as the fragment moves through states.
+* removes the fragment from the `mActive` list when a fragment state is set to the `Fragment.INITIALIZING` state.
+
+Below is an abbreviated version of the method from `FragmentManagerImpl` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentManager.java#L850)):
+
+```java
+    void moveToState(Fragment f, int newState, int transit, int transitionStyle, boolean keepActive) {
+        // Forces any fragment that has been removed or detached to stay in the CREATED state.
+        if ((!f.mAdded || f.mDetached) && newState > Fragment.CREATED) {
+            newState = Fragment.CREATED;
+        }
+        ...
+        if (f.mState < newState) {
+            ...
+            switch (f.mState) {
+                case Fragment.INITIALIZING:
+                    ...
+                    f.onAttach(mActivity);
+                    ...
+                    if (!f.mRetaining) {
+                        // performCreate() calls onCreate()
+                        f.performCreate(f.mSavedFragmentState);
+                    }
+                    // Create view hierarchy if fragment has been statically
+                    // added to the activity XML layout file.
+                    ...
+                case Fragment.CREATED:
+                    if (newState > Fragment.CREATED) {
+                        // Create view hierarchy if fragment is dynamically added.
+                        ...
+                    }
+                case Fragment.ACTIVITY_CREATED:
+                case Fragment.STOPPED:
+                    if (newState > Fragment.STOPPED) {
+                        // performStart() calls onStart()
+                        f.performStart();
+                    }
+                case Fragment.STARTED:
+                    if (newState > Fragment.STARTED) {
+                        // performResume() calls onResume()
+                        f.performResume();
+                        ...
+                    }
+            }
+        }
+        else if (f.mState > newState) {
+            switch (f.mState) {
+                case Fragment.RESUMED:
+                    if (newState < Fragment.RESUMED) {
+                        f.performPause();
+                        ...
+                    }
+                case Fragment.STARTED:
+                    if (newState < Fragment.STARTED) {
+                        f.performStop();
+                    }
+                case Fragment.STOPPED:
+                    if (newState < Fragment.STOPPED) {
+                        f.performReallyStop();
+                    }
+                case Fragment.ACTIVITY_CREATED:
+                    if (newState < Fragment.ACTIVITY_CREATED) {
+                        // performDestroyView() calls onDestroyView()
+                        f.performDestroyView();
+                        ...
+                    }
+                case Fragment.CREATED:
+                    if (newState < Fragment.CREATED) {
+                        ...
+                        if (!f.mRetaining) {
+                            // performDestroy() calls onDestroy()
+                            f.performDestroy();
+                        }
+
+                        ...
+                        f.onDetach();
+                        ...
+
+                        // keepActive is a flag that forces a fragment to remain in
+                        // the mActive list.  Normally this is false.
+                        if (!keepActive) {
+
+                            // Retained fragments should stay in the mActive list.
+                            if (!f.mRetaining) {
+
+                                // This removes the fragment from the mActive list.
+                                makeInactive(f);
+                            }
+                            ...
+                        }
+                    }
+                }
+            }
+        }
+
+        f.mState = newState;
+    }
+```
+
+Note that in the code above, none of the `switch` statements contain a `break` command.
+
+Therefore, whenever a fragment is moving to a different state, it performs all operations associated with all the states between the starting state `f.mState` and the end state `newState`.
+
+All associated lifecycle callback methods are called as appropriate.  For example, if a fragment is in the `Fragment.RESUMED` state and it's being taken down to the `Fragment.CREATED` state, which is what happens when you remove a fragment that's in the backstack, it first calls `f.performPause()` and that calls `f.onPause()`.
+
+##### Fragment removed from mActive list
+In the second switch statement, where the fragment is being moved to a lower state, there's a `makeInactive` call that removes the fragment from the `mActive` list.
+
+This only happens if the `newState` is set to `Fragment.INITIALIZING`, which is the initial default state for a fragment when it is first instantiated.
+
+##### When is a fragment's state set to initializing other than during instantiation?
+
+The only place that this occurs is in `fragmentManager.removeFragment()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentManager.java#L1223).
+
+```java
+    public void removeFragment(Fragment fragment, int transition, int transitionStyle) {
+        // Checks whether the fragment is referenced by any transactions in the backstack.
+        //
+        // Each fragment has a counter called backStackNesting that is incremented and
+        // decremented anytime a fragment is added or popped off the backstack respectively.
+        //
+        // if fragmentTransaction.addToBackstack() is not called, then the counter is not
+        // incremented.
+        final boolean inactive = !fragment.isInBackStack();
+
+        if (!fragment.mDetached || inactive) {
+            ...
+            // If the fragment is not in the backstack, set the state to INITIALIZING.
+            moveToState(fragment, inactive ? Fragment.INITIALIZING : Fragment.CREATED,
+                    transition, transitionStyle, false);
+        }
+    }
+```
+
+##### When is a fragment removed?
+
+There are a few scenarios when a fragment is removed:
+* `fragmentTransaction.remove()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/BackStackRecord.java#L709))
+* `fragmentTransaction.replace()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/BackStackRecord.java#L696))
+* `fragmentTransaction.popFromBackStack` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/BackStackRecord.java#L901))
+    * if a fragment was added in the transaction then the opposite action (remove) is called.  Similarly for when a fragment replaces another fragment.
+
+#### Is it safe to reuse a fragment from the backstack?
+It would appear that it is safe to reuse a fragment in the backstack.  The only time the Android framework removes a fragment from the `mActive` list is when the fragment is no longer in the backstack and when it is being removed from view.
