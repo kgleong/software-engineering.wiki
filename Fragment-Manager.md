@@ -406,7 +406,7 @@ This only happens if the `newState` is set to `Fragment.INITIALIZING`, which is 
 
 ##### When is a fragment's state set to initializing other than during instantiation?
 
-The only place that this occurs is in `fragmentManager.removeFragment()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentManager.java#L1223).
+The only place that this occurs is in `fragmentManager.removeFragment()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/FragmentManager.java#L1223)).
 
 ```java
     public void removeFragment(Fragment fragment, int transition, int transitionStyle) {
@@ -433,7 +433,7 @@ The only place that this occurs is in `fragmentManager.removeFragment()` ([full 
 There are a few scenarios when a fragment is removed:
 * `fragmentTransaction.remove()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/BackStackRecord.java#L709))
 * `fragmentTransaction.replace()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/BackStackRecord.java#L696))
-* `fragmentTransaction.popFromBackStack` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/BackStackRecord.java#L901))
+* `fragmentTransaction.popFromBackStack()` ([full source](https://github.com/android/platform_frameworks_support/blob/39b32a9feea6b821d6a5c92202c400aa1f252200/v4/java/android/support/v4/app/BackStackRecord.java#L901))
     * if a fragment was added in the transaction then the opposite action (remove) is called.  Similarly for when a fragment replaces another fragment.
 
 #### Is it safe to reuse a fragment from the backstack?
