@@ -1,8 +1,6 @@
-# Fragments
+# Fragment Lifecycle
 
-## Fragment Lifecycle
-
-### When is onSaveInstanceState called?
+## When is onSaveInstanceState called?
 `Fragment#onSaveInstanceState()` is called whenever `Activity#onSaveInstanceState()` is called.
 
 Here's a look at the call chain:
