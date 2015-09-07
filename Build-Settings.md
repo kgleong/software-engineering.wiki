@@ -3,11 +3,15 @@ A typical gradle build file:
 
 ```groovy
 android {
-    ...
+    compileSdkVersion 22
+    buildToolsVersion "22.0.1"
+
     defaultConfig {
         applicationId "com.example.sampleapp"
         minSdkVersion 16
         targetSdkVersion 22
+
+        // See sections below for method definitions.
         versionCode generateVersionCode()
         versionName generateVersionName()
     }
@@ -26,7 +30,7 @@ android {
     * **versionName** - version number displayed to users.  Type: `String`.  See **[versionName](http://developer.android.com/guide/topics/manifest/manifest-element.html#vname)** description for full details.
 
 
-## Generating Version Code and Version Name
+# Generating Version Code
 
 ```groovy
 def generateVersionCode() {
@@ -45,7 +49,14 @@ def generateVersionCode() {
         return -1
     }
 }
+```
 
+## Generating Version Name
+One approach to version naming is to use the latest tag from the repository.
+
+The git command to retrieve the nearest tag: `git describe --tags --abbrev=0`.
+
+```groovy
 def generateVersionName() {
     try {
         def output = new ByteArrayOutputStream()
@@ -63,6 +74,10 @@ def generateVersionName() {
     }
 }
 ```
+
+* Creating a tag:
+    * `git tag -a 1.0 -m 1.0`: creates a tag with name (`-a`) and message (`-m`).
+    * `git push --tags`: pushes all local tags to remote repository.
 
 ## Build a release version using Gradle
 
