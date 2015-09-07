@@ -79,7 +79,7 @@ def generateVersionName() {
     * `git tag -a 1.0 -m 1.0`: creates a tag with name (`-a`) and message (`-m`).
     * `git push --tags`: pushes all local tags to remote repository.
 
-## Build a release version using Gradle
+## Build a signed release version using Gradle
 
 ```groovy
 // Keystore credentials stored in an external properties file.
