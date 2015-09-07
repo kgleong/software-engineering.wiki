@@ -77,6 +77,7 @@ This section describes how to sign an app via the command line, as detailed in *
             * **-digestalg**: the algorithm used to digest entries in the `.apk`.  Use **SHA1**.
 1. **Check to ensure the apk was signed successfully.** Uses **[jarsigner](http://docs.oracle.com/javase/7/docs/technotes/tools/windows/jarsigner.html)**.
     * `jarsigner -verify -verbose -keystore my-release-key.keystore my_application.apk`
+        * The keystore option is optional.
     * The following message indicates a successfully signed `.apk` file:
         * `jar verified`
     * The following warning can be ignored:
@@ -89,6 +90,8 @@ This section describes how to sign an app via the command line, as detailed in *
         * `4` specifies alignment of files on 4-byte boundaries.
     * `zipalign` helps reduce the memory footprint of the application by aligning assets and other uncompressed data on 4-byte boundaries.
     * If alignment was successful, `Verification Successful` will be displayed at the end of the output.
+    * To verify that an `.apk` has been aligned properly:
+        `zipalign -c -v aligned-destination.apk`
     * **Note:** `zipalign` should only be performed **AFTER** signing the `.apk` file, since signing will change the alignment of bytes.
 
 ## Automating app signing
