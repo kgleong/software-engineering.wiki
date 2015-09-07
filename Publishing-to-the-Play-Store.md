@@ -13,7 +13,7 @@ Publishing an app to the Play Store involves the following steps detailed in the
     * See the section on **[[Build Settings]]** for details.
 * Configure application.
     * Application settings are found in the `AndroidManifest.xml` file.
-    * See the section on the **[Android Manifest File](#)** for details.
+    * See the section on the **[[Android Manifest File]]** for details.
 
 # Generating a release version
 An unsigned release `.apk` can be generated using the `gradlew` gradle wrapper script.
@@ -45,6 +45,8 @@ To build an unsigned release version:
 For more details, see the Android developer docs on **[building in release mode](http://developer.android.com/tools/building/building-cmdline.html#ReleaseMode)**
 
 # Signing the application
+
+## Manually signing an app via command line
 This section describes how to sign an app via the command line, as detailed in **[signing an app manually](https://developer.android.com/tools/publishing/app-signing.html#signing-manually)** in the Android developer docs.
 
 1. **Generate a keystore and key pair if necessary**.  Uses **[keytool](http://docs.oracle.com/javase/6/docs/technotes/tools/solaris/keytool.html)**.
@@ -84,6 +86,11 @@ This section describes how to sign an app via the command line, as detailed in *
     * `zipalign` helps reduce the memory footprint of the application by aligning assets and other uncompressed data on 4-byte boundaries.
     * If alignment was successful, `Verification Successful` will be displayed at the end of the output.
     * **Note:** `zipalign` should only be performed **AFTER** signing the `.apk` file, since signing will change the alignment of bytes.
+
+## Automating app signing
+The Gradle build system can create a signed release version of the app.
+
+See **[how to configure Gradle to build a signed release version](https://github.com/kgleong/software-engineering/wiki/Build-Settings#build-a-signed-release-version-using-gradle)**
 
 # Publishing
 Publishing is done through the **[Google Developer Console](https://play.google.com/apps/publish)**.  A Google developer account is required.
