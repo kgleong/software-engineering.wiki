@@ -108,3 +108,17 @@ if(keystorePropertiesPath != null) {
     }
 }
 ```
+
+Unfortunately, `System.getenv()` will always return `null` if any build task is run from within Android Studio on OSX.  This is because OSX prohibits all applications from accessing environment variables.
+
+Therefore, generating a signed release version must be done via the command line:
+
+1. Navigate to project root.
+1. Run `./gradlew assembleRelease`.
+1. Verify `apk` if necessary:
+    * Verify **version** code and name:
+        * `aapt dump badging <release apk file>`
+    *  Verify the app has been signed:
+    *   * `jarsigner -verify -verbose my_application.apk`
+    *  Verify alignment:
+        * `zipalign -c -v 4 <relase apk file>`
