@@ -1,4 +1,2 @@
-## Mobile
-
-### Android
+## Android
 * [[Android Framework]] - discusses the core  Android framework.
