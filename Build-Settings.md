@@ -119,6 +119,6 @@ Therefore, generating a signed release version must be done via the command line
     * Verify **version** code and name:
         * `aapt dump badging <release apk file>`
     *  Verify the app has been signed:
-    *   * `jarsigner -verify -verbose my_application.apk`
+        * `jarsigner -verify -verbose my_application.apk`
     *  Verify alignment:
         * `zipalign -c -v 4 <relase apk file>`
