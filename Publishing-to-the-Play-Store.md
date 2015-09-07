@@ -1,9 +1,13 @@
 Publishing an app to the Play Store involves the following steps detailed in the **[publishing overview (Android docs)](https://developer.android.com/intl/es/tools/publishing/publishing_overview.html)**:
 
 1. Preparing for release
-1. Generating a release version
+1. Generating an unsigned release version
 1. Signing the application
 1. Publishing
+
+**Note:** Gradle can automate generating a signed release version of the app, but the manual method of doing this is explained to familiarize you with the app signing process.
+
+For details on how to configure Gradle for automated app signing see **[here](https://github.com/kgleong/software-engineering/wiki/Build-Settings#build-a-signed-release-version-using-gradle)**
 
 # Preparing for release
 
@@ -15,7 +19,7 @@ Publishing an app to the Play Store involves the following steps detailed in the
     * Application settings are found in the `AndroidManifest.xml` file.
     * See the section on the **[[Android Manifest File]]** for details.
 
-# Generating a release version
+# Generating an unsigned release version
 An unsigned release `.apk` can be generated using the `gradlew` gradle wrapper script.
 
 To get a list of build tasks, enter `./gradlew tasks` from the project root directory.  The following output should be displayed:
