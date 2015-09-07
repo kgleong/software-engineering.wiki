@@ -10,7 +10,7 @@ Publishing an app to the Play Store involves the following steps detailed in the
 * Remove any `Log` calls.
 * Configure build settings.
     * Build settings are modified in `<root>/app/build.gradle`:
-    * See the section on **[Build Settings](#)** for details.
+    * See the section on **[[Build Settings]]** for details.
 * Configure application.
     * Application settings are found in the `AndroidManifest.xml` file.
     * See the section on the **[Android Manifest File](#)** for details.
