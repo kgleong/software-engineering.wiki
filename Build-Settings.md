@@ -1,7 +1,7 @@
 # app/build.gradle
 A typical gradle build file:
 
-```java
+```groovy
 android {
     ...
     defaultConfig {
@@ -26,7 +26,7 @@ android {
     * **versionName** - version number displayed to users.  Type: `String`.  See **[versionName](http://developer.android.com/guide/topics/manifest/manifest-element.html#vname)** description for full details.
 
 
-### Generating Version Code and Version Name
+## Generating Version Code and Version Name
 
 ```groovy
 def generateVersionCode() {
@@ -64,7 +64,7 @@ def generateVersionName() {
 }
 ```
 
-### Build a release version using Gradle
+## Build a release version using Gradle
 
 ```groovy
 // Keystore credentials stored in an external properties file.
