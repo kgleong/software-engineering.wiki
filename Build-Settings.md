@@ -120,7 +120,7 @@ if(file(releaseCredentialsFilePath).exists()) {
 
 ### Sample gradle.properties file
 
-```data.properties
+```ini.properties
 # Credentials Property File Path
 # ==============================
 # Credentials for this app are stored locally to prevent accidental commit of credentials to the repository.
