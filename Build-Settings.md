@@ -30,7 +30,7 @@ android {
     * **versionName** - version number displayed to users.  Type: `String`.  See **[versionName](http://developer.android.com/guide/topics/manifest/manifest-element.html#vname)** description for full details.
 
 
-# Generating Version Code
+## Generating Version Code
 
 ```groovy
 def generateVersionCode() {
@@ -82,13 +82,22 @@ def generateVersionName() {
 ## Build a signed release version using Gradle
 
 ```groovy
-// Keystore credentials stored in an external properties file.
-def keystorePropertiesPath = System.getenv('MAKORATI_RELEASE_CREDENTIALS_PATH')
+// Project properties
+def projectProperties = new Properties()
+projectProperties.load(new FileInputStream("gradle.properties"))
 
-// Load keystore credentials.
-if(keystorePropertiesPath != null) {
+// App credential properties
+ext.credentialProperties = new Properties()
+credentialProperties.load(
+        new FileInputStream(projectProperties['appCredentialsFilePath']))
+
+// Release credentials properties.  E.g., keystore credentials.
+def releaseCredentialsFilePath = projectProperties['releaseCredentialsFilePath']
+
+if(file(releaseCredentialsFilePath).exists()) {
+    // Load keystore credentials.
     def keystoreProperties = new Properties()
-    keystoreProperties.load(new FileInputStream(keystorePropertiesPath))
+    keystoreProperties.load(new FileInputStream(releaseCredentialsFilePath))
 
     android {
         signingConfigs {
@@ -109,10 +118,31 @@ if(keystorePropertiesPath != null) {
 }
 ```
 
-Unfortunately, `System.getenv()` will always return `null` if any build task is run from within Android Studio on OSX.  This is because OSX prohibits all applications from accessing environment variables.
+### Sample gradle.properties file
 
-Therefore, generating a signed release version must be done via the command line:
+```
+# Credentials Property File Path
+# ==============================
+# Credentials for this app are stored locally to prevent accidental commit of credentials to the repository.
+#
+# The credential property file should contain the following key-value pairs:
+# parseAppId=aU1233455d3898UUdweibe39
+# parseClientKey=23kd3i3323353312k89
+appCredentialsFilePath=/Users/leong/Credentials/makorati_credentials.properties
 
+# Release Credentials Property File Path
+# ======================================
+# Credentials for the keystore used to sign the release version of the app.
+#
+# The release credentials file should contain the following key-value pairs:
+# keystoreFile=/Users/johndoe/credentials/sampleapp-release.keystore
+# keystorePassword=abc123
+# keyAlias=myKeyAlias
+# keyPassword=abc123
+releaseCredentialsFilePath=/Users/leong/Credentials/makorati_release_credentials.properties
+```
+
+### Build release version via command line
 1. Navigate to project root.
 1. Run `./gradlew assembleRelease`.
 1. Verify `apk` if necessary:
@@ -122,3 +152,25 @@ Therefore, generating a signed release version must be done via the command line
         * `jarsigner -verify -verbose my_application.apk`
     *  Verify alignment:
         * `zipalign -c -v 4 <relase apk file>`
+
+## Importing credentials from an external file
+It's preferred to store sensitive credential information outside of the project root, since this is usually commited to a source control repository.
+
+```groovy
+// Project properties
+def projectProperties = new Properties()
+projectProperties.load(new FileInputStream("gradle.properties"))
+
+// App credential properties
+ext.credentialProperties = new Properties()
+credentialProperties.load(
+        new FileInputStream(projectProperties['appCredentialsFilePath']))
+
+android {
+    buildTypes {
+        release {
+            buildConfigField "String", "MY_VARIABLE_NAME", "myValue"
+        }
+    }
+}
+```
