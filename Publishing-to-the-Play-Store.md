@@ -65,7 +65,7 @@ This section describes how to sign an app via the command line, as detailed in *
             * **-validity**: lifetime of this key pair in days, after which the key pair will expire.  A validity period of greater than 25 years (9,125 days) is recommended.
     * A **keystore** is a container that stores pairs of public and private keys.
         * These pairs of keys are identified via an **alias**.
-        * In Android, signing an app involves embedding the public key for a key pair within a keystore.
+        * In Android, signing an app involves encrypting it with the private key and embedding the public key in the `.apk`.
         * Signing multiple apps with the same key pair has **[advantages](https://developer.android.com/tools/publishing/app-signing.html#considerations)** and **[disadvantages](http://stackoverflow.com/questions/17637025/possible-benefit-to-signing-different-android-apps-with-different-keystore-alias)**
             * **Advantages**: apps can run in the same process and can share code and data.
             * **Disadvantages**: transferrring ownership of applications can become complicated.
