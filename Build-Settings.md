@@ -154,7 +154,7 @@ releaseCredentialsFilePath=/Users/leong/Credentials/makorati_release_credentials
         * `zipalign -c -v 4 <relase apk file>`
 
 ## Importing credentials from an external file
-It's preferred to store sensitive credential information outside of the project root, since this is usually commited to a source control repository.
+It's preferred to store sensitive credential information outside of the project root, since the project root is usually commited to a source control repository.
 
 ```groovy
 // Project properties
@@ -169,7 +169,10 @@ credentialProperties.load(
 android {
     buildTypes {
         release {
-            buildConfigField "String", "MY_VARIABLE_NAME", "myValue"
+            // Strings must included escaped double quotes.
+            def parseClientKey ="\"${credentialProperties['someClientKey']}\""
+
+            buildConfigField 'String', 'SOME_CLIENT_KEY', someClientKey
         }
     }
 }
