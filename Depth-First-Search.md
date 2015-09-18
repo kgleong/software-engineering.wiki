@@ -2,8 +2,10 @@
 Using DFS to search a graph for a given value.
 
 ```java
-
-List<Vertex> DFS(Vertex vertex, Vertex vertexToFind, List<Vertex> path, Set<Vertex> visitedVertexList) {
+List<Vertex> DFS(Vertex vertex,
+                Vertex vertexToFind,
+                List<Vertex> path,
+                Set<Vertex> visitedVertexList) {
     List<Vertex> pathToEnd = null;
 
     if(vertex == vertexToFind) {
@@ -18,7 +20,10 @@ List<Vertex> DFS(Vertex vertex, Vertex vertexToFind, List<Vertex> path, Set<Vert
                 List<Vertex> pathIncludingNeighbor = new ArrayList<>(path);
                 pathIncludingNeighbor.add(neighbor);
 
-                pathToEnd = DFS(neighbor, vertexToFind, pathIncludingNeighbor, visitedVertexList)
+                pathToEnd = DFS(neighbor,
+                                vertexToFind,
+                                pathIncludingNeighbor,
+                                visitedVertexList)
 
                 if(pathToEnd != null) {
                     return;
