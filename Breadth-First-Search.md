@@ -35,6 +35,7 @@ List<Vertex> BFS(Vertex start, Vertex end) {
                 if(neighbor == end) {
                     entry.path.add(neighbor);
                     pathToEnd = entry.path;
+                    foundEnd = true;
                     break;
                 }
                 else {
