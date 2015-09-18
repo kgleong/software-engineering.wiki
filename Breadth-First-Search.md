@@ -1,54 +1,7 @@
 # Implementation
 
-## Search for a given vertex
-The implementation below uses BFS to search for a given vertex in a graph.
-
-```java
-public class Vertex {
-    public List<Vertex> adjacencyList;
-}
-
-boolean BFS(Vertex root, Vertex vertexToSearchFor) {
-    boolean  containsVertex = false;
-
-    if(root == vertexToSearchFor) {
-        containsVertex = true;
-    }
-    else {
-        // Queue to hold vertices while processing
-        Queue<Vertex> unfinishedVertexQueue = new LinkedList();
-
-        // List to hold visited vertices
-        Set<Vertex> visitedVertexSet = new HashSet<>();
-
-        processingQueue.offer(root);
-        visitedVertices.add(root);
-
-        while(processingQueue.peek() != null) {
-            Vertex vertex = processingQueue.poll();
-
-            for(Vertex neighbor: vertex.adjacencyList) {
-                if(neighbor == vertexToSearchFor) {
-                    containsVertex = true;
-                    break;
-                }
-                else if(!visitedVertices.contains(neighbor) {
-                    visitedVertices.add(neighbor);
-                    processingQueue.offer(neighbor);
-                }
-            }
-            if(containsVertex) {
-                break;
-            }
-        }
-    }
-
-    return containsVertex;
-}
-```
-
 ## Find a path between two vertices
-BFS can also be used to return a path from one vertex to another.
+BFS can be used to return a path from one vertex to another.
 
 If all of the edge weights are non-negative and equal then BFS will return the shortest path.
 
@@ -109,7 +62,10 @@ public class QueueEntry {
         this.vertex = vertex;
     }
 }
+
+public class Vertex {
+    public List<Vertex> adjacencyList;
+}
 ```
 
 # Runtime and Space considerations
-* `coming soon`
