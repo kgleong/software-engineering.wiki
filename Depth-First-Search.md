@@ -1,6 +1,7 @@
 # Implementation
-Using DFS to search a graph for a given value.
+Use DFS to return a path (if one exists) from one vertex to another.
 
+## Recursive implementation
 ```java
 List<Vertex> DFS(Vertex vertex,
                 Vertex vertexToFind,
@@ -36,6 +37,56 @@ List<Vertex> DFS(Vertex vertex,
 
 public class Vertex {
     public List<Vertex> adjacencyList;
+}
+```
+## Iterative implementation
+DFS implemented using a stack.
+
+```java
+List<Vertex> DFS(Vertex start, Vertex end) {
+    List<Vertex> pathToEnd = null;
+
+    Set<Vertex> visitedVertexList = new HashSet<>();
+    Stack<StackEntry> verticesToProcess = new Stack<>();
+
+    verticesToProcess.push(new StackEntry(vertex, new ArraryList<>());
+
+    while(!verticesToProcess.empty()) {
+        StackEntry entry = verticesToProcess.pop();
+
+        for(Vertex neighbor : entry.vertex.adjacencyList) {
+            // Make a copy of the path so far since possible paths
+            // will be parallel branches.
+            List<Vertex> currentPath = new ArrayList<>(entry.path);
+            currentPath.add(neighbor);
+
+            if(neighbor == end) {
+                pathToEnd = currentPath;
+                break;
+            }
+            if(!visitedVertexList.contains(neighbor)) {
+                // Push onto stack a new stack entry.
+                // Since a stack is LIFO, this provides the
+                // depth-first traversal of the graph.
+                verticesToProcess.push(new StackEntry(vertex, currentPath));
+            }
+        }
+        if(pathToEnd != null) {
+            // A path has been found.
+            break;
+        }
+    }
+    return pathToEnd;
+}
+
+public class StackEntry {
+    public Vertex vertex;
+    public List<Vertex> path;
+
+    public StackEntry(Vertex vertex, List<Vertex> path) {
+        this.vertex = vertex;
+        this.path = path;
+    }
 }
 ```
 
