@@ -6,3 +6,7 @@
 
 ## Utilities
 * [[Git]] - covers the git version control system and includes common commands.
+
+## Algorithms
+* [[Breadth First Search]]
+* [[Depth First Search]]
