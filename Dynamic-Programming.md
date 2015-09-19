@@ -27,7 +27,7 @@ fibonacci(3) -> fibonacci(2) + fibonacci(1)
 ```
 Even for small `n`, it's apparent that there are multiple duplicate calculations.  For example, `fibonacci(3)` is called twice, and `fibonacci(2)` 3 times.  This is amplified exponentially when dealing with larger `n` values.
 
-## Top Down
+## Top Down (Memoization)
 ```java
 public class Fibonacci {
     Map<Integer, Integer> nToFibonacciMap = new HashMap<>();
@@ -50,6 +50,11 @@ public class Fibonacci {
     }
 }
 ```
+
+The top down or *memoized* approach consists of the following steps:
+1. Break the initial problem up into subproblems.
+1. Perform a cache lookup for answers to the subproblems.
+1. When a cache miss occurs, calculate the subproblem solution and cache it so subsequent calls can re-use the answer without duplicating the work needed to get it.
 
 ## Bottom Up
 ```java
@@ -75,6 +80,48 @@ With the Fibonacci sequence, the trivial cases where `n < 2` can be assigned and
 
 After caching the result for `fibonacci(2)`, `fibonacci(3)` can be calculated using the cached values for `fibonacci(1)` and `fibonacci(2)`, eliminating any duplicate calculations.
 
+## Sample problems
+
+### Making Change
+**Problem**
+Given an array of coin values `[1, 5, 10, 25]` and a sum `S`, find the combination of coins that sum to `S` that uses the minimum amount of coins.
+
+```java
+int[] makeChange(int[] coinValueList, int sum) {
+    List<Integer>[] memoizedSolutionArray = new List<>[];
+
+    // Start populating sums starting from 0.
+    for(int i = 0; i <= sum; i++) {
+        memoizedSolutionArray[i] = new ArrayList<>();
+
+        // Consider all coin values
+        for(int j = 0; j < coinValueList.length; j++) {
+            int coinValue = coinValueList[j];
+
+            if(coinValue <= i) {
+                List<Integer> memoizedSolution = memoizedSolutionArray[i];
+
+                if(memoizedSolution.size() == 0) {
+                    memoizedSolution.add(coinValue);
+                }
+                else {
+                    List<Integer> memoizedRemainder = memoizedSolutionArray[i - coinValue];
+
+                    if(memoizedRemainder.size() + 1 < memoizedSolution.size()) {
+                        List<Integer> newSolution = new ArrayList<>(memoizedRemainder);
+                        newSolution.add(coinValue);
+
+                        memoizedSolutionArray[i] = newSolution;
+                    }
+                }
+            }
+        }
+    }
+    return memoizedSolutionArray[sum];
+}
+```
+
 # References
 * [Dynamic programming tutorial - CodeChef](https://www.codechef.com/wiki/tutorial-dynamic-programming)
 * [Top down vs bottom up - StackOverflow](http://stackoverflow.com/questions/6164629/dynamic-programming-and-memoization-bottom-up-vs-top-down-approaches)
+* [Dynamic programming - TopCoder](https://www.topcoder.com/community/data-science/data-science-tutorials/dynamic-programming-from-novice-to-advanced/)
