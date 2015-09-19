@@ -25,13 +25,35 @@ fibonacci(4) -> fibonacci(3) + fibonacci(2)
 fibonacci(3) -> fibonacci(2) + fibonacci(1)
              -> fibonacci(1) + fibonacci(0) + fibonacci(1)
 ```
-Even with for small `n`, it's apparent that there are multiple duplicate calculations.  For example, `fibonacci(3)` is called twice, and `fibonacci(2)` 3 times.  This is amplified exponentially when dealing with larger `n` values.
+Even for small `n`, it's apparent that there are multiple duplicate calculations.  For example, `fibonacci(3)` is called twice, and `fibonacci(2)` 3 times.  This is amplified exponentially when dealing with larger `n` values.
 
 ## Top Down
+```java
+public class Fibonacci {
+    Map<Integer, Integer> nToFibonacciMap = new HashMap<>();
+
+    int topDownFibonacci(n){
+        Integer result = nToFibonacciMap.get(n);
+
+        if(n < 2) {
+            result = 1;
+        }
+        else {
+            if(result == null) {
+                // The first Fibonacci call will populate the cache
+                // while the second call uses the values from the cache.
+                result = topDownFibonacci(n - 1) + topDownFibonacci(n - 2);
+                nToFibonacciMap.put(n, result);
+            }
+        }
+        return result;
+    }
+}
+```
 
 ## Bottom Up
 ```java
-int fibonacci(n) {
+int bottomUpFibonacci(n) {
     Map<Integer, Integer> nToFibonacciMap = new HashMap<>();
 
     nToFibonacciMap.put(0, 1);
@@ -49,7 +71,9 @@ int fibonacci(n) {
 
 The bottom up approach starts with calculating and caching base values.  These base values are then used to build towards the desired result.
 
-With the Fibonacci sequence, the trivial cases where `n < 2` can be assigned and then used to calculate `fibonacci(2)`.  After caching the result for `fibonacci(2)`, `fibonacci(3)` can be calculated using the cached values for `fibonacci(1)` and `fibonacci(2)`, eliminating any duplicate calculations.
+With the Fibonacci sequence, the trivial cases where `n < 2` can be assigned and then used to calculate `fibonacci(2)`.
+
+After caching the result for `fibonacci(2)`, `fibonacci(3)` can be calculated using the cached values for `fibonacci(1)` and `fibonacci(2)`, eliminating any duplicate calculations.
 
 # References
 * [Dynamic programming tutorial - CodeChef](https://www.codechef.com/wiki/tutorial-dynamic-programming)
