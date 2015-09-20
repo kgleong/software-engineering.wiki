@@ -17,7 +17,9 @@
 * [[Prim's Minimum Spanning Tree]] - finds a minimum spanning tree for a connected graph.
 
 **Shortest Paths**
-* [[Djikstra's Algorithm]]
+* [[Shortest path in a DAG]] - simple algorithm for finding the shortest path in a directed acyclic graph.
+* [[Djikstra's]] - finds the shortest path in a directed graph where all edge weights must be non-negative.
+* [[Bellman-Ford]] - where possible, finds the shortest path in a graph that contains negative cycles.
 
 ### Problem solving approaches
 * [[Dynamic Programming]]
