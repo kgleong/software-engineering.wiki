@@ -17,7 +17,7 @@
 * [[Prim's Minimum Spanning Tree]] - finds a minimum spanning tree for a connected graph.
 
 **Shortest Paths**
-* [[Djikstra's Shortest Distance]]
+* [[Djikstra's Shortest Path]]
 
 ### Problem solving approaches
 * [[Dynamic Programming]]
