@@ -15,6 +15,8 @@
 * [[Breadth First Search]] - graph search that looks at all nearby vertices before moving farther out.
 * [[Depth First Search]] - graph search that follows paths to the edge of the graph and backtracks.
 * [[Prim's Minimum Spanning Tree]] - finds a minimum spanning tree for a connected graph.
+
+**Shortest Paths**
 * [[Djikstra's Shortest Distance]]
 
 ### Problem solving approaches
