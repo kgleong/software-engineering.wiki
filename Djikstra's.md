@@ -6,7 +6,11 @@ The algorithm will also determine if a vertex is reachable from teh starting ver
 # Graph Prerequisites
 Dijkstra's algorithm has a single limitation: the graph must contain **no negative edge weights**.
 
-The graph may contain cycles.
+The restriction of not allowing negative edge weights allows graphs with cyles to be considered.
+
+For Directed Acyclic Graphs (**DAGs**) with negative edge weights, use: [[Shortest-path-in-a-DAG]].
+
+For graphs with negative edge weights, use [[Bellman-Ford]].
 
 # Implementation
 Dijkstra's algorithm employs a greedy approach that results in finding the optimal solution.
