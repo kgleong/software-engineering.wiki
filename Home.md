@@ -8,6 +8,10 @@
 * [[Git]] - covers the git version control system and includes common commands.
 
 ## Algorithms
-* [[Breadth First Search]]
-* [[Depth First Search]]
+### Graphs
+* [[Breadth First Search]] - graph search that looks at all nearby vertices before moving farther out.
+* [[Depth First Search]] - graph search that follows paths to the edge of the graph and backtracks.
+* [[Prim's Algorithm]] - finds a minimum spanning tree for a connected graph.
+
+### Problem solving approaches
 * [[Dynamic Programming]]
