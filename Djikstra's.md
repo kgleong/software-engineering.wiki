@@ -30,8 +30,9 @@ Two data structures will be populated when the algorithm has completed running.
 
 **Implementation overview:**
 Similar to [[Prim's-Minimum-Spanning-Tree]] algorithm, Dijkstra partitions the graph into two sets:
+
 1. Vertices for which a shortest path has been determined.
-2. Vertices that have not.
+1. Vertices that have not.
 
 All vertices are added into a priority queue.  The queue prioritizes vertices based on the minimum distance from the starting vertex.
 
@@ -42,6 +43,7 @@ All other vertex distances are initialized to infinity, or in the sample impleme
 The queue is then polled for the vertex with the minimum distance from the starting vertex until it's empty.
 
 For each vertex returned form the priority queue:
+
 1. This vertex can be thought of the `source` vertex.
 1. Examine all outgoing edges to all `destination` vertices.
 1. For each destination vertex:
