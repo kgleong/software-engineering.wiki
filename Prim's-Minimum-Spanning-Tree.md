@@ -3,9 +3,9 @@
 * Edges may have variable weights
 
 # Problem Statement
-Find a set of edges that connect all vertices in a graph and optimize for the smallest total edge weight.
+Construct a tree that connects all vertices in a graph and optimize for the smallest total edge weight.
 
-This set of edges is known as a **Minimum Spanning Tree (MST)**
+The result is known as a **Minimum Spanning Tree (MST)**
 
 # Implementation
 Prim's utilizes a greedy approach to find the MST.
@@ -22,6 +22,8 @@ Prim's is a greedy algorithm in the sense that it looks at the two vertex sets a
 Since this is a connected graph, there must be an edge from the first set to the second.
 
 The algorithm is repeated until all the vertices have been moved from the second set to the first.
+
+An MST can be represented by a set of edges, where the tree root is the only vertex without a parent.
 
 ```java
 public Set<Edge> MST(Vertex root) {
