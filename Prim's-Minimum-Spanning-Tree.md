@@ -11,6 +11,7 @@ This set of edges is known as a **Minimum Spanning Tree (MST)**
 Prim's utilizes a greedy approach to find the MST.
 
 It partitions the graph into two sets:
+
 1. Vertices that are in the MST.
 1. Vertices that are have not been added to the MST yet.
 
