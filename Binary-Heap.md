@@ -2,8 +2,9 @@
 A **binary heap** is a heap that uses a binary tree.
 
 **Heaps** are trees which are arranged according to one of two orderings.  Heaps can either be a max heap or min heap.
-    * **Max heaps** are ordered such that all parent nodes are greater than or equal to their children.
-    * **Min heaps** are ordered such that all parent nodes are less than or equal to their children.
+    
+* **Max heaps** are ordered such that all parent nodes are greater than or equal to their children.
+* **Min heaps** are ordered such that all parent nodes are less than or equal to their children.
 
 A binary heap also adheres to an additional constraint.  It must be a **complete binary tree**.  This means that the only the last level of the tree is allowed to be partially filled, and any partially filled levels must be filled in from left to right.
 
