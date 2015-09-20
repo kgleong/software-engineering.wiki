@@ -2,7 +2,7 @@
 A **binary heap** is a heap that uses a binary tree.
 
 **Heaps** are trees which are arranged according to one of two orderings.  Heaps can either be a max heap or min heap.
-    
+
 * **Max heaps** are ordered such that all parent nodes are greater than or equal to their children.
 * **Min heaps** are ordered such that all parent nodes are less than or equal to their children.
 
@@ -129,9 +129,11 @@ public class BinaryMaxHeap {
 
 # Run time
 **Insert operation**
+
 For the worst case, there are `O(ln n)` comparisons, where `n` is the number of nodes.  This is equivalent to the height of the binary tree.
 
 **Extract min/max operation**
+
 Similar to insertion there are `O(ln n)` comparisons to re-order the nodes so the tree retains the properties of a heap.
 
 # References
