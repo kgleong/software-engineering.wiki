@@ -8,6 +8,9 @@
 * [[Git]] - covers the git version control system and includes common commands.
 
 ## Algorithms
+### Data Structures
+* [[Binary Heap]] - a binary tree that obeys heap properties.
+
 ### Graphs
 * [[Breadth First Search]] - graph search that looks at all nearby vertices before moving farther out.
 * [[Depth First Search]] - graph search that follows paths to the edge of the graph and backtracks.
