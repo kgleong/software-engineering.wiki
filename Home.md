@@ -7,6 +7,17 @@
 ## Utilities
 * [[Git]] - covers the git version control system and includes common commands.
 
+## Design Patterns
+### Creational
+
+### Structural
+* [[Composite]]
+
+### Behavioral
+
+### Concurrency
+* [[Actor]]
+
 ## Algorithms
 ### Data Structures
 * [[Binary Heap]] - a binary tree that obeys heap properties.
