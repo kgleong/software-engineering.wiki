@@ -1,4 +1,4 @@
-# Use cases
+# Motivation
 Clients sometimes do not need to burden of distinguishing between **composite**  and **primitive** objects.  Having knowledge of less classes can often lead to cleaner and simpler code.
 
 The **Composite** design pattern is also useful when object relationships can be modeled by a tree hierarchy (i.e., parent and child objects).
