@@ -1,9 +1,11 @@
 # Use cases
 Clients sometimes do not need to burden of distinguishing between **composite**  and **primitive** objects.  Having knowledge of less classes can often lead to cleaner and simpler code.
 
+The **Composite** design pattern is also useful when object relationships can be modeled by a tree hierarchy (i.e., parent and child objects).
+
 A **composite object** is a container that contains child objects.
 
-A **primitive object** is somtimes referred to as a *leaf*, and has no children.
+A **primitive object** is sometimes referred to as a *leaf*, and has no children.
 
 The **Composite** pattern allows containers and child objects to appear identical to clients, leaving the details to the implementation of each class.
 
