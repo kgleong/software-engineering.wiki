@@ -9,8 +9,12 @@
 ### Structural
 * [[Adapter]]
 * [[Bridge]]
-* [[Composite]] - Clients may not need to differentiate between container and component instances.  This pattern creates a tree hierarchy of objects and removes the need to account for all possible combinations, greatly increasing flexibility.
-* [[Decorator/Wrapper]] - Decorators wrap a base component object, adding functionality to the component object.  Similar to adding skins onto an object.
+* [[Composite]]
+  * Clients may not need to differentiate between container and component instances.  
+  * This pattern creates a tree hierarchy of objects and removes the need to account for all possible combinations, greatly increasing flexibility.
+* [[Decorator/Wrapper]]
+  * Decorators wrap a base component object, adding functionality to the component object.  
+  * Similar to adding skins onto an object.
 * [[Facade]]
 * [[Flyweight]]
 * [[Proxy]]
