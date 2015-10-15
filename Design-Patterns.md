@@ -14,7 +14,7 @@
   * This pattern creates a tree hierarchy of objects and removes the need to account for all possible combinations, greatly increasing flexibility.
 * [[Decorator/Wrapper]]
   * Decorators wrap a base component object, adding functionality to the component object.  
-  * Similar to adding skins onto an object.
+  * Decorators can be thought of as skins that can be added onto the base component to produce a multitude of different configurations based on the skins have been attached.
 * [[Facade]]
 * [[Flyweight]]
 * [[Proxy]]
