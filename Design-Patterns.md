@@ -8,6 +8,7 @@
 
 ### Structural
 * [[Adapter]]
+  * Allows translation from one interface to another.
 * [[Bridge]]
 * [[Composite]]
   * Clients may not need to differentiate between container and component instances.  
