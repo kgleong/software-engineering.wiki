@@ -81,7 +81,7 @@ The client is able to treat the `decoratedComponent` instance just as it would a
 
 The output shows that the `DecoratorA` and `DecoratorB` functionality have been added as expected.
 
-# Other uses
+# Use Cases
 In a UI context, assume that a `TextView` class exists, which displays text to the screen.
 
 In some scenarios, it may be required to add scroll bars and/or borders, but it's necessary to maintain the ability to choose to add these features or not to the `TextView`.
