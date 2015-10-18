@@ -5,7 +5,7 @@ Multiple `Decorator` types can wrap a base component or other `Decorator` instan
 
 These `Decorator` objects act as **skins** on top of a base component.
 
-# Sample Code
+# Code
 ```java
 public interface Component {
     void performOperation();
