@@ -9,7 +9,7 @@ A **primitive object** is sometimes referred to as a *leaf*, and has no children
 
 The **Composite** pattern allows containers and child objects to appear identical to clients, leaving the details to the implementation of each class.
 
-# Sample Code
+# Code
 Both `Primitive` and `Composite` objects are subclasses of a base `Component` class.
 
 ```java
