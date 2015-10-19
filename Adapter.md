@@ -68,12 +68,12 @@ public class Circle implements Shape {
 
 public class Rectangle {
     // Public access to simplify example.
-    public int mWidth;
-    public int mHeight;
+    public int width;
+    public int height;
 
     public Rectangle(int width, int height) {
-        mWidth = width;
-        mHeight = height;
+        this.width = width;
+        this.height = height;
     }
 }
 ```
@@ -93,7 +93,7 @@ public class RectangleShapeAdapter implements Shape {
     }
 
     public double getArea() {
-        return mRectangle.mWidth * mRectangle.mHeight;
+        return mRectangle.width * mRectangle.height;
     }
 }
 ```
