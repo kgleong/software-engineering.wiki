@@ -43,7 +43,7 @@ As a result, an intermediary `Adapter` class is used, which does the following:
 * Conforms to the `Target` interface.
 * Performs any translation necessary between the `Adaptee` and `Target` APIs.
 
-# Use Cases
+# Use Case
 
 ```java
 public interface Shape {
