@@ -11,6 +11,9 @@
   * Allows translation from one interface to another.
   * Usually an adapter wraps an instance of the adaptee class, allowing the client to use the preferred API, which is adhered to by the adapter.
 * [[Bridge]]
+  * Decouples the implementation from the interface.
+  * Allows for flexible customization when many combinations of interface and implementation subclasses are expected. 
+  * This pattern allows the implementation and interface to manage their own hierarchy of subclasses.
 * [[Composite]]
   * Clients may not need to differentiate between container and component instances.  
   * This pattern creates a tree hierarchy of objects and removes the need to account for all possible combinations, greatly increasing flexibility.
