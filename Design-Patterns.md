@@ -9,6 +9,7 @@
 ### Structural
 * [[Adapter]]
   * Allows translation from one interface to another.
+  * Usually an adapter wraps an instance of the adaptee class, allowing the client to use the preferred API on the adapter.
 * [[Bridge]]
 * [[Composite]]
   * Clients may not need to differentiate between container and component instances.  
