@@ -75,7 +75,7 @@ abstractionA.performOperation();
 // Concrete Implementor performing work.
 ```
 
-# Use Cases
+# Use Case
 Many user interfaces contain dialog box widgets.  Dialog boxes are windows that interrupt the normal user experience in order to get input or notify the user.
 
 The example below demonstrates how to use the **Bridge** pattern to decouple different types of dialog boxes from the styles used to render them.
