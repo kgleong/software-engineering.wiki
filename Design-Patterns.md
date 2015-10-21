@@ -4,6 +4,8 @@
 * [[Builder]]
 * [[Factory Method]]
 * [[Prototype]]
+  * Designed to facilitate recreation of configured instances that need to maintain independent state.
+  * Decouples the creation and configuration of objects from the system that uses them.
 * [[Singleton]]
 
 ### Structural
