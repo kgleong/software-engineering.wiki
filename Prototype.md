@@ -100,6 +100,8 @@ The `Client` class above registers `Prototype` instances by storing it in a hash
 
 When a particular `Prototype` instance is required, it can be retrieved via its key and cloned.  Once a copy is made, the client can perform any work necessary with the clone.
 
+It's also common to create a `PrototypeManager` class to handle registering and retrieving `Prototype` instances, if something more complex than a hash is necessary.
+
 ```java
 // Client usage
 Client client = new Client();
