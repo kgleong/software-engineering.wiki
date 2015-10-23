@@ -28,6 +28,8 @@
 
 ### Behavioral
 * [[Chain of Responsibility]]
+  * Decouples the sender of a request from all potential handlers of the request.
+  * This pattern allows multiple handlers to respond to a single request in a specified order.
 * [[Command]]
 * [[Interpreter]]
 * [[Iterator]]
