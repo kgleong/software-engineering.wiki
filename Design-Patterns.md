@@ -31,6 +31,9 @@
   * Decouples the sender of a request from all potential handlers of the request.
   * This pattern allows multiple handlers to respond to a single request in a specified order.
 * [[Command]]
+  * Encapsulates a request and any associated actions into an object.
+  * Complex transactions can be built by using composite `Command` objects.
+  * This pattern can also support undoable operations.
 * [[Interpreter]]
 * [[Iterator]]
 * [[Mediator]]
