@@ -37,6 +37,8 @@
 * [[Interpreter]]
 * [[Iterator]]
 * [[Mediator]]
+  * Establishes a hub that allows objects to interact with each other.
+  * Decouples the interacting objects from one another.
 * [[Momento]]
 * [[Observer]]
 * [[State]]
