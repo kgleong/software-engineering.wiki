@@ -41,6 +41,9 @@
   * Decouples the interacting objects from one another.
 * [[Momento]]
 * [[Observer]]
+  * Allows objects to subscribe to other objects.  
+  * Supports broadcasting of messages or state changes.
+  * Decouples objects from their observers.
 * [[State]]
 * [[Strategy]]
 * [[Template Method]]
