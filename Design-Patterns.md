@@ -40,6 +40,8 @@
   * Establishes a hub that allows objects to interact with each other.
   * Decouples the interacting objects from one another.
 * [[Momento]]
+  * Encapsulates and records object state.  Snapshots of object state can be used to support undoable operations.
+  * This design pattern is used when internal object details should not be exposed to external classes.
 * [[Observer]]
   * Allows objects to subscribe to other objects.  
   * Supports broadcasting of messages or state changes.
