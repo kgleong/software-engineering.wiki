@@ -68,7 +68,7 @@ The **Bridge** pattern shines when multiple implementations and abstractions are
 Implementor implementor = new ConcreteImplementor();
 AbstractionA abstractionA = new AbstractionA(implementor);
 
-abstractionA.performOperation();
+abstractionA.customOperationA();
 
 // Output:
 // customOperationA() method called.
