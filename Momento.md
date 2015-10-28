@@ -29,6 +29,8 @@ public class Originator {
     }
 
     // Used by a external history manager to restore Originator state.
+    // It is important to note that Momento data/methods should be private,
+    // making them only accessible by Originator instances.
     public static class Memento {
         private String mStatus;
 
