@@ -47,6 +47,8 @@
   * Supports broadcasting of messages or state changes.
   * Decouples objects from their observers.
 * [[State]]
+  * Encapsulates an object's state into subclasses, making state-specific behavior easy to maintain and read.
+  * State transitions can be managed by `State` subclasses or by the entity itself.
 * [[Strategy]]
 * [[Template Method]]
 * [[Visitor]]
