@@ -10,3 +10,7 @@
 ## Computer Science Fundamentals
 * [[Design Patterns]]
 * [[Algorithms]]
+
+## Self Growth
+* [[Videos]]
+* [[Four Agreements]]
