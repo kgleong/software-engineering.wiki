@@ -11,6 +11,5 @@
 * [[Design Patterns]]
 * [[Algorithms]]
 
-## Self Growth
-* [[Videos]]
-* [[Four Agreements]]
+## Miscellaneous
+* [[Self Growth]]
