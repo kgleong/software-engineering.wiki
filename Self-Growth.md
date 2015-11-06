@@ -6,5 +6,8 @@
 * [Neurogenesis - TED](https://www.ted.com/talks/sandrine_thuret_you_can_grow_new_brain_cells_here_s_how?language=en)
   * Explanation of the role neuron generation plays in depression, and how neurogenesis can be hindered and promoted by what you eat and do.
 
+## Concepts
+* [[The Four Agreements]] by Don Miguel Ruiz
+
 ## On Deck (i.e., unwatched, not yet listened to)
 * [Iceman](http://www.vice.com/video/iceman)
