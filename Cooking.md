@@ -23,11 +23,13 @@
 * 2 tablespoons of parsley or cilantro
 
 **Rice Preparation**
+
 1. Cook regular rice in rice cooker.
 1. Soak mochi rice for 12 hours.
 1. Place in a steaming basket or cheesecloth lined colander over simmering water and steam for about 10-15 minutes. Mochi rice is done when it is firm and chewy.
 
 **Stuffing Preparation**
+
 1. Sautee all the ingredients except the rice with 1/2 stick of butter and season with salt, shoyu, and 1 tablespoon oyster sauce.
 1. Mix in the two kinds of rice and put in a securely covered pan and bake for 1.25 hours at 325 degrees.
 1. Check for dryness every 20-25 minutes.
@@ -79,17 +81,20 @@
 * 8 cups water
 
 **Ingredients**
+
 * 4 center-cut loin pork chops, 1 1/2 inches thick
 * Freshly ground black pepper
 * 1/4 cup vegetable oil for grilling
 
 **Brine Preparation**
+
 1. Mix all of the brine ingredients together in a nonreactive pot and bring to a boil.
 1. Turn off the heat and stir the brine to ensure that the salt, sugar, and maple syrup have dissolved.
 1. Let the brine cool, then put it in a large nonreactive container and add the pork chops.
 1. Cover and refrigerate for no more than 12 hours.
 
 **Pork Preparation**
+
 1. Remove the pork from the brine and pat dry (without rinsing).
 1. Prepare a grill with hot and medium cooking areas. A grill is hot when you can't hold your hand near the grill surface for longer than 2 seconds without pulling it away; it's medium when you can't hold your hand there for longer than 4 seconds.
 1. Season the chops with pepper (not salt — remember, the brining solution is salty) and brush with the oil.
@@ -110,6 +115,7 @@
 * salt and ground black pepper to taste
 
 **Preparation**
+
 1. Preheat oven to 400 degrees F (200 degrees C).
 1. Prepare a baking pan lined with aluminum foil.
 1. Arrange eggplant and tomato slices into the bottom of the baking pan.
