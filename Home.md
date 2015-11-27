@@ -10,7 +10,3 @@
 ## Computer Science Fundamentals
 * [[Design Patterns]]
 * [[Algorithms]]
-
-## Miscellaneous
-* [[Self Growth]]
-* [[Cooking]]
