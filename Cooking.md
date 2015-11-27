@@ -4,6 +4,16 @@
 * [Common mistakes made when cooking pork chops - Bon Appetit](http://www.bonappetit.com/test-kitchen/common-mistakes/article/common-mistakes-pork-chops)
 * [Complete guide to pan seared steaks - Serious Eats](http://www.seriouseats.com/2012/12/the-food-lab-complete-guide-to-pan-seared-steaks.html)
 
+# Favorite Products
+* **BBQ Sauce**
+  * Stubbs Original BBQ Sauce
+  * Bulls Eye Original BBQ Sauce
+* **Salad Dressings**
+  * Pietro's Shoyu Salad Dressing
+  * Brianna's Poppy Seed Dressing
+* **Fish Sauce**
+  * Red Boat Fish Sauce
+
 # Recipes
 
 ## Dishes
