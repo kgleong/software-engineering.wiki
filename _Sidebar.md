@@ -3,4 +3,3 @@
 * [[Android Framework]]
 * [[Design Patterns]]
 * [[Algorithms]]
-* [[Self Growth]]
