@@ -13,3 +13,4 @@
 
 ## Miscellaneous
 * [[Self Growth]]
+* [[Cooking]]
