@@ -23,3 +23,9 @@
 git tag -d my-tag
 git push origin :refs/tags/my-tag
 ```
+
+## Tracking a single folder between separate repositories (OSX only)
+This applies when only a subfolder should be tracked by another repo.  Sometimes this is necessary if the entire folder should not be visible to the second repo.
+
+1. For OSX, install the [hard link directory utility](https://github.com/selkhateeb/hardlink) via homebrew
+1. Setup a hardlink to a folder within the local repo folder.
