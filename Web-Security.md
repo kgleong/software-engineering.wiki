@@ -32,10 +32,6 @@ Whereas these do not:
 | `http://example.org` | domain |
 | `http://example.com:8080 | port |
 
-#### References
-* [Same Origin Security Policy - Javascript.info](http://javascript.info/tutorial/same-origin-security-policy)
-* [Same Origin Policy - Wikipedia](https://en.wikipedia.org/wiki/Same-origin_policy)
-* [Why is same origin policy important - StackExchange](http://security.stackexchange.com/questions/8264/why-is-the-same-origin-policy-so-important)
 
 ### Cross Site Scripting (XSS)
 If a server does not properly sanitize inputs, a malicious entity can inject JavaScript code that will run when the server renders the input on the page.
@@ -46,10 +42,16 @@ It's common for pages to display the search terms entered when displaying result
 1. the browser executes the script once the request is submitted and the page attempts to display the entered text.
 1. this script will send the cookie for the user to the attacker, which allows the attacker to make requests to the application on behalf of the user.
 
+*XSS* occurs when malicious script is injected into a page, causing unintended behavior.  This is usually due to unsanitized input by the server or JavaScript running on the page.
+
 #### Reflected (Non-Persistent)
 The above scenario is an example of a `Reflected` or non-persistent XSS vulnerability.
 
-The malicious script can also be attached as query params to a URL and included in an email.  A user can unknowingly click on an email link and the server may unwittingly run the script if sanitization doesn't occur.
+The malicious script can also be attached as query params to a URL and included in an email.
+
+E.g., `http://example.com/search?param=<script>alert(document.cookie)</script>`
+
+Clicking on the link will run the script if the server embeds the raw content on the page.
 
 #### Persisted
 Persistent vulnerabilities can occur when user input isn't sanitized before being persisted, usually in the server's database.
@@ -58,16 +60,33 @@ Whenever these inputs are rendered to users, the browser will execute any inject
 
 *Persisted* XSS is less common, but can be much worse, as it does not require luring users to click on a link.
 
-#### References
-* [Why is same origin policy important - StackExchange](http://security.stackexchange.com/questions/8264/why-is-the-same-origin-policy-so-important)
-* [Cross-Site Scripting - Wikipedia](https://en.wikipedia.org/wiki/Cross-site_scripting)
-
 ### Cross Site Request Forgery (CSRF)
+The following link could potentially change a user's password:
+
+`http://example.com/changePassword?userId=1&newPassword=foobar`
+
+When navigating to the above URL, the browser will send any cookies for the same origin to the server.
+
+If the user is logged in, this means the request will be treated as an authenticated request and the password will be updated, allowing the attacker to log in as the user.
+
+#### Overview
+CSRF attacks submit undesired requests on the user's behalf.
+
+Sometimes referred to as `One Click` attacks, they usually involve enticing users to click on buttons or links.
+
+*POST* requests from simple HTML forms are also vulnerable, since it's entirely possible to get a victim to submit a forged POST request.  the *Same Origin Policy* only applies to JavaScript originated requests.
+
+#### Prevention
 
 ### Cross Origin Request Sharing (CORS)
 
-
-
 #### References
-* [Understading Rails' protect_from_forgery - nVisium](https://nvisium.com/blog/2014/09/10/understanding-protectfromforgery/)
+* [Same Origin Security Policy - Javascript.info](http://javascript.info/tutorial/same-origin-security-policy)
+* [Same Origin Policy - Wikipedia](https://en.wikipedia.org/wiki/Same-origin_policy)
+* [Cross-Site Scripting - Wikipedia](https://en.wikipedia.org/wiki/Cross-site_scripting)
+* [CSRF - OWASP.org](https://www.owasp.org/index.php/Cross-Site_Request_Forgery_(CSRF))
+* [Cross Domain Posting](http://stackoverflow.com/questions/11423682/cross-domain-form-posting)
+* [Differences between XSS and CSRF - Reddit](https://www.reddit.com/r/AskNetsec/comments/2mc0ar/differences_between_xss_and_csrf/)
+* [Friends don't let friends mix XSS and CSRF](http://www.tripwire.com/state-of-security/vulnerability-management/friends-dont-let-friends-mix-xss-csrf/)
+* [Why is same origin policy important - StackExchange](http://security.stackexchange.com/questions/8264/why-is-the-same-origin-policy-so-important)
 * [AJAX, CSRF, and CORS - Django Rest Framework](http://www.django-rest-framework.org/topics/ajax-csrf-cors/)
