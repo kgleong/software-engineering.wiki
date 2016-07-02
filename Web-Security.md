@@ -25,6 +25,7 @@ For example, these contain the same origin:
 * `http://example.com/some_path`
 
 Whereas these do not:
+
 | URL | Difference from `http://example.com` |
 | --- | --- |
 | `https://example.com`  | protocol |
