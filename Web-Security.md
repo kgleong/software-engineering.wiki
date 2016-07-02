@@ -31,7 +31,7 @@ Whereas these do not:
 | `https://example.com`  | protocol |
 | `http://www.example.com` | host |
 | `http://example.org` | domain |
-| `http://example.com:8080 | port |
+| `http://example.com:8080` | port |
 
 
 ### Cross Site Scripting (XSS)
