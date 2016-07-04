@@ -82,13 +82,38 @@ Sometimes referred to as `One Click` attacks, they usually involve enticing user
 
 #### CORS-specific headers
 
-| Request/Response | Required? | Header | Sample Data | Description |
-| ---------------- | --------- | ------ | ----------- | ----------- |
-| Request | Required | `Origin` | `http://api.example.com` | Required header for all CORS requests. |
-| Response | Required | `Access-Control-Allow-Origin` | `http://api.example.com`, `*` | Required header for all CORS responses.  Without it, the CORS request automatically fails.  `*` allows requests from any origin. |
-| Response | Optional | `Access-Control-Allow-Credentials` | `true` | Indicates whether cookies should be included with the request.  This header should be excluded from the response if cookies are not necessary. |
-| Response | Optional | `Access-Control-Expose-Headers` | `X-Foo,X-Bar` | Allows the client to access the supplied list of headers.  Normally, only a minimal set of headers can be read.  This set includes: `Cache-Control`, `Content-Language`, `Content-Type`, etc.|
+##### Request
+* `Origin`
+    * **Required**: yes
+    * **Sample Data**: `http://api.example.com`
+    * **Description**:
+        * This header contains the origin of the request.
 
+##### Response
+* `Access-Control-Allow-Origin`
+    * **Required**: yes
+    * **Sample Data**: `http://api.example.com`, `*`
+    * **Description**:
+        * Required header for all CORS responses.  Without it, the CORS request automatically fails.
+        * `*` allows requests from any origin.
+
+* `Access-Control-Allow-Credentials`
+    * **Required**: no
+    * **Sample Data**: `true`
+    * **Description**:
+        * Indicates whether cookies should be included with the request.
+        * This header should be excluded from the response if cookies are not necessary.
+
+*  `Access-Control-Expose-Headers`
+    * **Required**: no
+    * **Sample Data**: `true`
+    * **Description**:
+        * Allows the client to access the supplied list of headers.
+        * Normally, only a minimal set of headers can be read.  This set includes:
+            * `Cache-Control`
+            * `Content-Language`
+            * `Content-Type`
+            * `Expires`
 
 * [HTTP access control (CORS) - Mozilla](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS)
 * [CORS - HTML5Rocks](http://www.html5rocks.com/en/tutorials/cors/)
