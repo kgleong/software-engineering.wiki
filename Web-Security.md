@@ -115,9 +115,6 @@ Sometimes referred to as `One Click` attacks, they usually involve enticing user
             * `Content-Type`
             * `Expires`
 
-* [HTTP access control (CORS) - Mozilla](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS)
-* [CORS - HTML5Rocks](http://www.html5rocks.com/en/tutorials/cors/)
-
 #### References
 * [Same Origin Security Policy - Javascript.info](http://javascript.info/tutorial/same-origin-security-policy)
 * [Same Origin Policy - Wikipedia](https://en.wikipedia.org/wiki/Same-origin_policy)
@@ -128,3 +125,5 @@ Sometimes referred to as `One Click` attacks, they usually involve enticing user
 * [Friends don't let friends mix XSS and CSRF](http://www.tripwire.com/state-of-security/vulnerability-management/friends-dont-let-friends-mix-xss-csrf/)
 * [Why is same origin policy important - StackExchange](http://security.stackexchange.com/questions/8264/why-is-the-same-origin-policy-so-important)
 * [AJAX, CSRF, and CORS - Django Rest Framework](http://www.django-rest-framework.org/topics/ajax-csrf-cors/)
+* [HTTP access control (CORS) - Mozilla](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS)
+* [CORS - HTML5Rocks](http://www.html5rocks.com/en/tutorials/cors/)
