@@ -8,7 +8,7 @@
 * [[Git]] - covers the git version control system and includes common commands.
 
 ## Web
-* [[Web Concepts]] - covers web concepts and web frameworks.
+* [[Web Concepts|Web]] - covers web concepts and web frameworks.
 
 ## Computer Science Fundamentals
 * [[Design Patterns]]
