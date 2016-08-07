@@ -2,7 +2,10 @@
 * [[Java]] - covers topics related to the Java language.
 
 ## Android
-* [[Android Framework]] - discusses the core  Android framework.
+* [[Android Framework]] - covers the Android Framework.
+
+## iOS
+* [[iOS]] - iOS related information.
 
 ## Utilities
 * [[Git]] - covers the git version control system and includes common commands.
