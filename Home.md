@@ -5,7 +5,7 @@
 * [[Android Framework]] - covers the Android Framework.
 
 ## iOS
-* [[iOS]] - iOS related information.
+* [[iOS Framework]] - covers the iOS Framework.
 
 ## Utilities
 * [[Git]] - covers the git version control system and includes common commands.
