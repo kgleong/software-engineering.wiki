@@ -1,17 +1,19 @@
 # Swift
 
 ## General References
+* Apple Developer Resources
+    * [Swift Language Guide - Apple Developer](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/TheBasics.html)
+    * [Swift Standard Library Reference - Apple Developer](https://developer.apple.com/library/mac/documentation/General/Reference/SwiftStandardLibraryReference/index.html)
 * [Understanding Swift - Codepath](https://guides.codepath.com/ios/Understanding-Swift)
-* [Swift Language Guide - Apple Developer](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/TheBasics.html)
 
 ## Basics
 
 ### Constants and Variables
-```
+```swift
 let defaultName = "John Doe"
 var name = "Abraham Lincoln"
 
-# Multi-line assignment:
+# Sigle line assignment of multiple variables:
 let defaultFirstName = "John", defaultLastName = "Doe"
 let name = "Abraham", lastName = "Lincoln"
 ```
@@ -19,7 +21,7 @@ let name = "Abraham", lastName = "Lincoln"
 * Variables that can change are declared with `var`.
 
 ### Types
-* Can be explicitly provided via `:<Type>`.  E.g., `let name:String = "Abraham Lincoln"`
+* Can be explicitly provided via `:<Type>`.  E.g., `let name: String = "Abraham Lincoln"`
 * Without an explicit type, the compiler will choose a type based on the value given at definition.
 * Type Aliases
     * Types can be aliased for increased readability.
@@ -62,16 +64,37 @@ print(foo ?? 6)
 ```
 * `foo ?? 6` is the equivalent of `foo == nil ? foo! : 6`
 
+## Collections
+
+### Arrays
+```swift
+// The following all produce the same end array:
+var scores: [Double] = [10.0, 9.98]
+var scores = [10.0, 9.98]
+var scores = [Double](); scores.append(10.0); scores.append(9.98)
+var scores = [Double](); scores += [10.0, 9.98]
+
+// Returns a boolean
+scores.isEmpty
+
+// Initialize an array with default values
+print([Double](count: 3, repeatedValue: 0.0) // prints [0.0, 0.0, 0.0]
+
+```
+
+### Sets
+
+
 ## Functions
 ```swift
-func getDirections(from: pointA:String to: pointB:String) -> [String] {
+func getDirections(from: pointA: String to: pointB: String) -> [String] {
     return = [
         "start at \(pointA)",
         "finish at \(pointB)",
     ]
 }
 
-// Example usage
+// The first parameter name is never used in a function call.
 getDirections("SFO", to:"Los Angeles")
 ```
 * Parameters
@@ -79,6 +102,19 @@ getDirections("SFO", to:"Los Angeles")
         * `from` and `to` are external parameter names.
     * Internal
         * `pointA` and `pointB` are internal parameter names.
+
+```swift
+/*
+    Using '_' for external parameter names will exclude them
+    from being required by clients when invoking.
+
+    Function signature: getDirections(_:_:)
+
+*/
+func getDirections(_ pointA: String _ pointB: String) { ... }
+
+getDirections("SFO", "Los Angeles")
+```
 
 ### References
 * [What is _: in Swift Telling me? - Stack Overflow](http://stackoverflow.com/questions/30876068/what-is-in-swift-telling-me)
