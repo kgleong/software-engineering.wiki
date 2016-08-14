@@ -83,7 +83,28 @@ print([Double](count: 3, repeatedValue: 0.0) // prints [0.0, 0.0, 0.0]
 ```
 
 ### Sets
+* Unordered collection containing unique values.
 
+```swift
+// The following all produce the same set
+var groceryList: Set<String> = Set<String>(); groceryList.insert("popcorn")
+var groceryList: Set<String> = ["popcorn"]
+
+groceryList.contains("popcorn") // returns a Boolean
+groceryList.remove("popcorn") // returns "popcorn" or nil if not found
+```
+* Elements inserted into sets must conform to the `Hashable` and `Equitable` protocols
+
+#### Set operations
+```swift
+var myGroceryList: Set<String> = ["apples", "oranges"]
+var spouseGroceryList: Set<String> = ["apples", "bananas"]
+
+myGroceryList.intersect(spouseGroceryList) // ["apples"]
+myGroceryList.union(spouseGroceryList) // ["oranges", "bananas", "apples"]
+myGroceryList.subtract(spouseGroceryList) // ["oranges"]
+myGroceryList.exclusiveOr(spouseGroceryList) // ["oranges", "bananas"]
+```
 
 ## Functions
 ```swift
@@ -132,4 +153,18 @@ getDirections("SFO", "Los Angeles")
 ### References
 * [Closures - Apple Developers](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html)
 
-## Question Mark and Exclamation Point
+## Mirror
+```swift
+let someSet: Set<String> = ["apple", "orange"]
+
+Mirror(reflecting: someSet).subjectType // Set<String>
+
+// Do something if the object is a Set.
+if Mirror(reflecting: someSet).subjectType == Set<String>.self {
+    ...
+}
+```
+
+### References
+* [Mirror - Apple Developer](https://developer.apple.com/library/ios/documentation/Swift/Reference/Swift_Mirror_Structure/index.html)
+
