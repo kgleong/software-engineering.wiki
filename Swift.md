@@ -129,8 +129,8 @@ for(subject, score) in reportCard {
 }
 
 /* Output
-Grade for math was: 5.5
-Grade for english was: 4.0
+    Grade for math was: 5.5
+    Grade for english was: 4.0
 */
 
 // Iterating over keys OR values only
@@ -177,22 +177,42 @@ personSet.count // 2
 ```
 
 ## Functions
+Every function has a *type*, which is made up of the function's:
+* parameter types
+* return type
+
+This allows a function to be:
+* passed as paramters to other functions
+* returned by other functions
+
+### Parameters
 ```swift
-func getDirections(from: pointA: String to: pointB: String) -> [String] {
-    return = [
+func addNumbers(firstNumber: Int, secondNumber: Int) -> Int {
+    return firstNumber + secondNumber
+}
+
+// First parameter name is always left out.
+addNumbers(5, secondNumber: 6)
+```
+
+```swift
+// Function signature: getDirections(from:to:)
+func getDirections(from pointA: String, to pointB: String) -> [String] {
+    return [
         "start at \(pointA)",
         "finish at \(pointB)",
     ]
 }
 
-// The first parameter name is never used in a function call.
-getDirections("SFO", to:"Los Angeles")
+// When specifying external param names, they must be used in the method call.
+getDirections(from: "SFO", to:"Los Angeles")
 ```
 * Parameters
     * External
         * `from` and `to` are external parameter names.
-    * Internal
-        * `pointA` and `pointB` are internal parameter names.
+    * Local
+        * `pointA` and `pointB` are local parameter names.
+* `->` is called the *return arrow* and indicates the return type
 
 ```swift
 /*
@@ -200,12 +220,22 @@ getDirections("SFO", to:"Los Angeles")
     from being required by clients when invoking.
 
     Function signature: getDirections(_:_:)
-
 */
-func getDirections(_ pointA: String _ pointB: String) { ... }
+func getDirections(pointA: String _ pointB: String) { ... }
 
 getDirections("SFO", "Los Angeles")
 ```
+
+```swift
+// Default parameters should be listed last.
+func sayHello(name: String, greeting: String = "Hello") {
+    print("\(greeting) \(name)")
+}
+
+sayHello("Jim")
+```
+
+### Returning tuples (multiple return values)
 
 ### References
 * [What is _: in Swift Telling me? - Stack Overflow](http://stackoverflow.com/questions/30876068/what-is-in-swift-telling-me)
@@ -213,8 +243,9 @@ getDirections("SFO", "Los Angeles")
 ## Closures
 * Closures have the following basic structure:
 ```swift
-{ (<parameters>) -> <return type> in
-    <statements>
+{
+    (<parameters>) -> <return type> in
+        <statements>
 }
 ```
 * Parts of a closure
