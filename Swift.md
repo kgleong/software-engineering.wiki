@@ -68,32 +68,30 @@ print(foo ?? 6)
 
 ### Arrays
 ```swift
-// The following all produce the same end array:
+// The following produce the same array:
 var scores: [Double] = [10.0, 9.98]
 var scores = [10.0, 9.98]
 var scores = [Double](); scores.append(10.0); scores.append(9.98)
 var scores = [Double](); scores += [10.0, 9.98]
 
-// Returns a boolean
-scores.isEmpty
+scores.isEmpty // false
 
 // Initialize an array with default values
 print([Double](count: 3, repeatedValue: 0.0) // prints [0.0, 0.0, 0.0]
-
 ```
 
 ### Sets
 * Unordered collection containing unique values.
 
 ```swift
-// The following all produce the same set
+// The following produce the same set:
 var groceryList: Set<String> = Set<String>(); groceryList.insert("popcorn")
 var groceryList: Set<String> = ["popcorn"]
 
-groceryList.contains("popcorn") // returns a Boolean
-groceryList.remove("popcorn") // returns "popcorn" or nil if not found
+groceryList.contains("popcorn") // true
+groceryList.remove("popcorn") // returns "popcorn" (or nil if not found)
 ```
-* Elements inserted into sets must conform to the `Hashable` and `Equitable` protocols
+* Elements inserted into sets must conform to the `Hashable` and `Equatable` protocols
 
 #### Set operations
 ```swift
@@ -104,6 +102,78 @@ myGroceryList.intersect(spouseGroceryList) // ["apples"]
 myGroceryList.union(spouseGroceryList) // ["oranges", "bananas", "apples"]
 myGroceryList.subtract(spouseGroceryList) // ["oranges"]
 myGroceryList.exclusiveOr(spouseGroceryList) // ["oranges", "bananas"]
+
+myGroceryList.isSubsetOf(spouseGroceryList) // false
+myGroceryList.isSupersetOf(spouseGroceryList) // false
+myGroceryList.isDisjointWith(["pears"]) // true
+```
+
+## Dictionaries
+* Unordered key value pairs.
+
+```swift
+// The following produce the same dictionary:
+var reportCard: Dictionary<String, Double> = ["math": 5.0, "english": 4.0]
+var reportCard: [String:Double] = ["math": 5.0, "english": 4.0]
+var reportCard = ["math": 5.0, "english": 4.0]
+
+var reportCard = [String:Double](); reportCard["math"] = 5.0; reportCard["english"] = 4.0
+
+// Returning the previous value
+reportCard.updateValue(5.5, forKey: "math") // returns 5.0 (or nil if no previous value was found)
+reportCard.removeValueForKey("math") // returns 5.5 (or nil if no value existed)
+
+// Iterating
+for(subject, score) in reportCard {
+    print("Grade for \(subject) was: \(score)")
+}
+
+/* Output
+Grade for math was: 5.5
+Grade for english was: 4.0
+*/
+
+// Iterating over keys OR values only
+for score in reportCard.values { print(score) } // 5.5, 4.0
+for subject in reportCard.keys { print(subject) } // "math", "english"
+
+// Creating an array from a dictionary's keys/values
+[String](reportCard.keys) // ["math", "english"]
+[String](reportCard.keys.sort) // ["english", "math"]
+```
+
+## Hashable and Equatable Protocols
+```swift
+// == must be defined in the global scope
+// Swift defines
+func ==(lhs: Person, rhs: Person) -> Bool {
+    return (lhs.firstName + lhs.lastName) == (rhs.firstName + rhs.lastName)
+}
+
+class Person : Hashable {
+    var lastName:String
+    var firstName:String
+
+    init(firstName: String, lastName: String) {
+        self.firstName = firstName
+        self.lastName = lastName
+    }
+
+    // Hashable protocol requires a `hashValue` instance variable
+    var hashValue: Int {
+        return (firstName + lastName).hashValue
+    }
+}
+
+// Person can now be added to collections that require a Hashable object.
+// E.g., Set, Dictionary.
+var personSet:Set<Person> =  [
+    Person(firstName: "Abraham", lastName: "Lincoln"),
+    Person(firstName: "Barack", lastName: "Obama"),
+    Person(firstName: "Abraham", lastName: "Lincoln"),
+]
+
+personSet.count // 2
 ```
 
 ## Functions
