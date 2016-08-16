@@ -177,13 +177,6 @@ personSet.count // 2
 ```
 
 ## Functions
-Every function has a *type*, which is made up of the function's:
-* parameter types
-* return type
-
-This allows a function to be:
-* passed as paramters to other functions
-* returned by other functions
 
 ### Parameters
 ```swift
@@ -194,6 +187,8 @@ func addNumbers(firstNumber: Int, secondNumber: Int) -> Int {
 // First parameter name is always left out.
 addNumbers(5, secondNumber: 6)
 ```
+
+#### External vs Local parameters
 
 ```swift
 // Function signature: getDirections(from:to:)
@@ -226,8 +221,11 @@ func getDirections(pointA: String _ pointB: String) { ... }
 getDirections("SFO", "Los Angeles")
 ```
 
+#### Default Parameters
+
 ```swift
-// Default parameters should be listed last.
+// Default parameters should be listed last to allow
+// them to be excluded if needed.
 func sayHello(name: String, greeting: String = "Hello") {
     print("\(greeting) \(name)")
 }
@@ -235,7 +233,84 @@ func sayHello(name: String, greeting: String = "Hello") {
 sayHello("Jim")
 ```
 
+### Variadic Parameters
+
+```swift
+// adding `...` to a paramter type passes the list
+// in as an array.
+func sum(numberList: Int...) -> Int {
+    var sum = 0
+    for num in numberList {
+        sum += num
+    }
+    return sum
+}
+
+print(sum(1, 2, 3)) // 6
+```
+
+### InOut Parameters
+
+Normally paramters are constants, but the `inout` keyword passes the
+addresses of the passed in parameters, allowing the original variables to
+be updated.
+```swift
+func swap(inout a: String, inout _ b: String) {
+    let temp = a
+    a = b
+    b = temp
+}
+
+// Must be variables, and not constants
+var x = "x", y = "y"
+
+// Pass in address by prefixing variable with an ampersand
+swap(&x, &y)
+
+print("x is now \(x) and y is \(y)") // x is now y and y is now x
+```
+
 ### Returning tuples (multiple return values)
+
+```swift
+// Optional tuple
+func firstAndLast(numberList: [Int]) -> (first: Int, last: Int)? {
+    if numberList.isEmpty {
+        return nil
+    }
+    else {
+        return (numberList[0], numberList[numberList.count - 1])
+    }
+}
+
+// Access tuple values by element name
+if let tuple = firstAndLast([1, 2, 3]) {
+    print("first: \(tuple.first) last: \(tuple.last)")
+}
+```
+
+### Function Types
+
+Every function has a *type*, which is made up of the function's:
+* parameter types
+* return type
+
+This allows a function to be:
+* passed as paramters to other functions
+* returned by other functions
+
+```swift
+```
+
+#### Functions as paramters
+```swift
+```
+
+#### Functions as return types
+```swift
+```
+
+### Nested Functions
 
 ### References
 * [What is _: in Swift Telling me? - Stack Overflow](http://stackoverflow.com/questions/30876068/what-is-in-swift-telling-me)
