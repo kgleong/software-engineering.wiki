@@ -304,23 +304,41 @@ This allows a function to be:
 
 func add(a: Int, _ b: Int) -> Int { return a + b }
 func multiply(a: Int, _ b: Int) -> Int { return a * b }
+
+// Function type declaration and assignment
+var doSomeMath: (Int, Int) -> Int = add
+doSomeMath(3, 5) // 8
 ```
 
 #### Functions as paramters
+
+Functions can be passed in to other functions.
+
 ```swift
+func doSomeMath(mathFunction: (Int, Int) -> Int, _ a: Int, _ b: Int) {
+    print(mathFunction(a, b))
+}
+
+doSomeMath(multiply, 2, 3) // 6
 ```
 
 #### Functions as return types
+
 ```swift
 ```
 
 ### Nested Functions
 
+```swift
+```
+
 ### References
 * [What is _: in Swift Telling me? - Stack Overflow](http://stackoverflow.com/questions/30876068/what-is-in-swift-telling-me)
 
 ## Closures
+
 * Closures have the following basic structure:
+
 ```swift
 {
     (<parameters>) -> <return type> in
