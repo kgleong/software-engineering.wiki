@@ -300,6 +300,10 @@ This allows a function to be:
 * returned by other functions
 
 ```swift
+// These two functions are of type: (Int, Int) -> Int
+
+func add(a: Int, _ b: Int) -> Int { return a + b }
+func multiply(a: Int, _ b: Int) -> Int { return a * b }
 ```
 
 #### Functions as paramters
