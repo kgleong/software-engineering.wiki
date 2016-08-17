@@ -310,26 +310,46 @@ var doSomeMath: (Int, Int) -> Int = add
 doSomeMath(3, 5) // 8
 ```
 
-#### Functions as paramters
+#### Functions as paramters and return types
 
 Functions can be passed in to other functions.
 
 ```swift
-func doSomeMath(mathFunction: (Int, Int) -> Int, _ a: Int, _ b: Int) {
+// Functions should be placed last in a parameter list so trailing closures
+// can be used.
+func doSomeMath(a: Int, _ b: Int, _ mathFunction: (Int, Int) -> Int) {
     print(mathFunction(a, b))
 }
 
-doSomeMath(multiply, 2, 3) // 6
-```
+doSomeMath(2, 3, multiply) // 6
 
-#### Functions as return types
+// Returns a function
+func mathFunctionFactory(name: String) -> (Int, Int) -> Int {
+    return name == "multiply" ? multiply : add
+}
 
-```swift
+mathFunctionFactory("multiply")(5, 6) // 30
 ```
 
 ### Nested Functions
 
+Functions can be defined within another function, giving it access to variables
+within the enclosing scope.
+
+Nested functions can also be used for increased readability.
+
 ```swift
+func mathFunctionFactory(name: String) -> (Int, Int) -> Int {
+    // All nested functions have access to c
+    let c = 3
+
+    func add(a: Int, _ b: Int) -> Int { return a + b + c }
+    func multiply(a: Int, _ b: Int) -> Int { return a * b * c }
+
+    return name == "multiply" ? multiply : add
+}
+
+mathFunctionFactory("multiply")(5, 6) // 90
 ```
 
 ### References
