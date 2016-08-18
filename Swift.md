@@ -36,10 +36,13 @@ print(eightBit.max)
 ## Tuples
 
 ## Optionals
+
 * Optional types allow variables to be either `nil` or a value of specified type.
+
 ```swift
 var intFromString = Int("foo") // returns nil
 ```
+
 * `intFromString` is of type `Int?`, since a failed integer conversion returns `nil`
 
 ### Testing existence of optional variables
@@ -365,8 +368,60 @@ mathFunctionFactory("multiply")(5, 6) // 90
         <statements>
 }
 ```
+
 * Parts of a closure
     * `in` keyword signals the end of the parameter and return type declarations and the beginning of the function body.
+
+### Closure syntax
+
+The next few code blocks will reference the `sort(_:)` function, which sorts an array of known type and takes a closure as it's only argument.
+
+`sort(_:)` passes two elements to the closure as arguments, and the closure determines whether the first element should appear before the second.
+
+The following are all equivalent ways to sort an array in reverse order:
+
+```swift
+let numList = [2, 35, 3, 76, 4 , 2]
+
+// Define a named function
+func reverse(num1: Int, _ num2: Int) -> Bool {
+    return num1 > num2
+}
+
+// Pass the function to the sort function.
+numList.sort(reverse) // [76, 35, 4, 3, 2, 2]
+```
+
+```swift
+// Fully defined inline closure
+numList.sort({ (num1: Int, num2: Int) -> Bool in
+    return num1 > num2
+})
+
+// On a single line
+numList.sort({ (num1: Int, num2: Int) -> Bool in return num1 > num2 })
+```
+
+#### Shorthand Syntax
+
+```swift
+// When the compiler can figure out the type of the closure arguments given the
+// context, the closure can omit type declarations.
+// In this case, the compiler knows the closure is passed two Ints.
+numList.sort({ num1, num2 in return num1 > num2 })
+
+// Single line closure bodies can omit the return keyword
+numList.sort({ num1, num2 in num1 > num2 })
+
+// Default argument names can also be used
+numList.sort({ $0 > $1 })
+
+// Since the Int type defines the > function, which has the same function type
+// required by the sort function, this can be further reduced to:
+numList.sort(>)
+```
+
+### Trailing Closures
 
 ### References
 * [Closures - Apple Developers](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html)
