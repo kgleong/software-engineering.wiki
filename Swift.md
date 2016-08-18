@@ -410,7 +410,7 @@ numList.sort({ (num1: Int, num2: Int) -> Bool in return num1 > num2 })
 // In this case, the compiler knows the closure is passed two Ints.
 numList.sort({ num1, num2 in return num1 > num2 })
 
-// Single line closure bodies can omit the return keyword
+// Closures with a single statement can omit the return keyword
 numList.sort({ num1, num2 in num1 > num2 })
 
 // Default argument names can also be used
@@ -422,6 +422,16 @@ numList.sort(>)
 ```
 
 ### Trailing Closures
+
+When a function takes a closure as its last argument, a trailing closure can be used.
+
+```swift
+numList.sort() {
+   // Closure body goes here
+}
+
+numList.sort() { $0 > $1 }
+```
 
 ### References
 * [Closures - Apple Developers](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html)
