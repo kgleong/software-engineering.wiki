@@ -405,10 +405,15 @@ numList.sort({ (num1: Int, num2: Int) -> Bool in return num1 > num2 })
 #### Shorthand Syntax
 
 ```swift
-// When the compiler can figure out the type of the closure arguments given the
-// context, the closure can omit type declarations.
-// In this case, the compiler knows the closure is passed two Ints.
+/*
+    When the compiler can figure out the type of the closure arguments given the
+    context, the closure can omit type declarations.
+    In this case, the compiler knows the closure is passed two Ints.
+*/
 numList.sort({ num1, num2 in return num1 > num2 })
+
+// This is also valid, although the return type is redundant:
+numList.sort({ (num1, num2) -> Int in return num1 > num2 })
 
 // Closures with a single statement can omit the return keyword
 numList.sort({ num1, num2 in num1 > num2 })
@@ -423,7 +428,7 @@ numList.sort(>)
 
 ### Trailing Closures
 
-When a function takes a closure as its last argument, a trailing closure can be used.
+When a function takes a closure as its last argument, a trailing closure can be used to increase readability.
 
 ```swift
 numList.sort() {
@@ -432,6 +437,35 @@ numList.sort() {
 
 numList.sort() { $0 > $1 }
 ```
+
+#### Capturing values
+
+#### Non Escaping Closures
+
+The `@noescape` annotation before a parameter of some closure type informs the compiler that the closure being passed in
+can be garbage collected after the function exits.
+
+This allows the compiler to make optimizations, and also prohibits the closure from being assigned to a variable outside of the
+function scope.
+
+```swift
+var closureToUseLater: (Int) -> Int
+
+func callClosure(@noescape closure: (Int) -> Int) -> Int{
+    // Will not compile if assignment is attempted
+    closureToUseLater = closure
+
+    return closure(5)
+}
+```
+
+*When would a closure need to allowed to **escape** from the function scope?*
+
+Sometimes, methods that register asynchronous callbacks require a closure, which is saved until completion of a task.
+
+Once the task has been completed, the saved closure is executed.
+
+#### Autoclosures
 
 ### References
 * [Closures - Apple Developers](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html)
