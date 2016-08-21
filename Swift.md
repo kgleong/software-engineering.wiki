@@ -440,6 +440,9 @@ numList.sort() { $0 > $1 }
 
 #### Capturing values
 
+```swift
+```
+
 #### Non Escaping Closures
 
 The `@noescape` annotation before a parameter of some closure type informs the compiler that the closure being passed in
@@ -452,20 +455,62 @@ function scope.
 var closureToUseLater: (Int) -> Int
 
 func callClosure(@noescape closure: (Int) -> Int) -> Int{
-    // Will not compile if assignment is attempted
+    // Assignment will cause a compilation error.
     closureToUseLater = closure
 
     return closure(5)
 }
 ```
 
-*When would a closure need to allowed to **escape** from the function scope?*
+**When would a closure need to allowed to escape from the function scope?**
 
 Sometimes, methods that register asynchronous callbacks require a closure, which is saved until completion of a task.
 
 Once the task has been completed, the saved closure is executed.
 
 #### Autoclosures
+
+Autoclosures create a closure that executes the block of code being passed in when the autoclosure is invoked.
+
+```swift
+var charArray = ["a", "b", "c"]
+
+// Wrapping expressions in curly braces creates an autoclosure.
+var takeFirstAndLast = {
+    let first = charArray.removeFirst()
+    let last = charArray.removeLast()
+
+    (first: first, last: last)
+}
+
+print(charArray) // ["a", "b", "c"]
+print(takeFirstAndLast()) // ("a", "c")
+print(charArray) // ["b"]
+```
+
+Autoclosures do not take parameters.
+
+##### @autoclosure annotation
+
+The `@autoclosure` annotation allows method invocation to be delayed.
+
+See the below example:
+
+```swift
+var charArray = ["a", "b", "c"]
+
+func popAndDoSomething(@autoclosure closure: () -> String) {
+    print(charArray) // ["a", "b", "c"]
+    closure()
+    print(charArray) // ["b", "c"]
+}
+
+// removeFirst() is not called until execution is within the
+// body of popAndDoSomething()
+popAndDoSomething(charArray.removeFirst())
+```
+
+Although this can be useful, use of the `@autoclosure` annotation should be used with discretion as it can decrease readability.
 
 ### References
 * [Closures - Apple Developers](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html)
