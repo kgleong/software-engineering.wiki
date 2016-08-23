@@ -1,7 +1,7 @@
 # Swift
-* [Basics](#Basics)
-* [Tuples](#Tuples)
-* [Optionals](#Optionals)
+* [Basics](#basics)
+* [Tuples](#tuples)
+* [Optionals](#optionals)
 
 ## General References
 * Apple Developer Resources
