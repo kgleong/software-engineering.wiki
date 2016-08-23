@@ -5,5 +5,5 @@
 * [[iOS Framework Basics]]
 
 # Languages
-* [[Swift]]
+* [Swift](Swift)
 * [[Objective C]]

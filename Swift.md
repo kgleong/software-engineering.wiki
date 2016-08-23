@@ -1,7 +1,13 @@
 # Swift
-* [Basics](#basics)
+* [Constants and Variables](#constants-and-variables)
+* [Types](#types)
 * [Tuples](#tuples)
 * [Optionals](#optionals)
+* [Collections](#collections) - Arrays, Sets, and Dictionaries.
+* [Hashable and Equatable](#hashable-and-equatable-protocols)
+* [Functions](#functions)
+* [Closures](#closures)
+* [Mirror](#mirror)
 
 ## General References
 * Apple Developer Resources
@@ -9,9 +15,7 @@
     * [Swift Standard Library Reference - Apple Developer](https://developer.apple.com/library/mac/documentation/General/Reference/SwiftStandardLibraryReference/index.html)
 * [Understanding Swift - Codepath](https://guides.codepath.com/ios/Understanding-Swift)
 
-## Basics
-
-### Constants and Variables
+## Constants and Variables
 ```swift
 let defaultName = "John Doe"
 var name = "Abraham Lincoln"
@@ -23,7 +27,7 @@ let name = "Abraham", lastName = "Lincoln"
 * Constants are defined using `let`.
 * Variables that can change are declared with `var`.
 
-### Types
+## Types
 * Can be explicitly provided via `:<Type>`.  E.g., `let name: String = "Abraham Lincoln"`
 * Without an explicit type, the compiler will choose a type based on the value given at definition.
 * Type Aliases
@@ -114,7 +118,7 @@ myGroceryList.isSupersetOf(spouseGroceryList) // false
 myGroceryList.isDisjointWith(["pears"]) // true
 ```
 
-## Dictionaries
+### Dictionaries
 * Unordered key value pairs.
 
 ```swift
