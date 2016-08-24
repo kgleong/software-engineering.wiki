@@ -321,6 +321,16 @@ var doSomeMath: (Int, Int) -> Int = add
 doSomeMath(3, 5) // 8
 ```
 
+Function type for a function with **no args and no return value**: `() -> Void`
+
+```swift
+func callFunction(someFunction: () -> Void) {
+    someFunction()
+}
+
+callFunction() { print("Hi") } // "Hi"
+```
+
 #### Functions as paramters and return types
 
 Functions can be passed in to other functions.
