@@ -5,5 +5,6 @@
 * [[iOS Framework Basics]]
 
 # Languages
-* [Swift](Swift)
+* [Swift](Swift) - Basics of the Swift language.
+    * [[Advanced Swift]]
 * [[Objective C]]
