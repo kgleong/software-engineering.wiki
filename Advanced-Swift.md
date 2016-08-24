@@ -1,6 +1,8 @@
-### Swift Questions
+# Advanced Swift
 
-#### What does !! do?
+## Swift Questions
+
+### What does !! do?
 ```swift
 Alamofire.request(.GET, PhotosViewController.PHOTOS_URL)
     .responseJSON { response in
@@ -19,12 +21,14 @@ Alamofire.request(.GET, PhotosViewController.PHOTOS_URL)
 }
 ```
 
-#### What is `as [[String: AnyObject]]` for?
+### What's the difference between `Any` and `AnyObject`?
+
+### What is `as [[String: AnyObject]]` for?
 This is an array of dictionaries.
 
 Each dictionary contains `String` keys that map to `AnyObject` values.
 
-#### What does as? and as! <Type> do?
+### What does as? and as! <Type> do?
 
 #### Forced Downcast
 
@@ -37,4 +41,3 @@ If the downcast returns a `nil` value a runtime error will occur.
 #### Conditional Downcast
 
 `as?` is a conditional downcast, which allows subsequent checks to see if a downcast was successful.
-
