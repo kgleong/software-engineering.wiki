@@ -7,6 +7,7 @@
 * [Hashable and Equatable](#hashable-and-equatable-protocols)
 * [Functions](#functions)
 * [Closures](#closures)
+* [Type Casting](#type-casting)
 * [Mirror](#mirror)
 
 ## General References
@@ -521,6 +522,49 @@ Although this can be useful, use of the `@autoclosure` annotation should be used
 
 ### References
 * [Closures - Apple Developers](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html)
+
+## Type Casting
+
+### Downcasting
+
+**Downcasting** attempts to cast an object as a subclass of its current type.
+
+#### Forced Downcast
+
+`as!` is a forced downcast, used when the downcast is expected to succeed.
+
+```swift
+var anyValue: Any = 5
+
+// Use as! when the downcast should succeed.
+// If it doesn't, a runtime error will occur.
+print(anyValue as! Int + 11) // 16
+```
+
+This will downcast and force unwrap.
+
+If the downcast returns a `nil` value a runtime error will occur.
+
+#### Conditional Downcast
+
+`as?` is a conditional downcast, which allows subsequent checks to see if a downcast was successful.
+
+This will return an optional value of the attempted downcast type.
+
+```swift
+var anyValue: Any = "not an Int"
+
+// Use as? in order to handle downcast failures.
+// Will return an Int? (Int optional)
+if var downcastedValue = anyValue as? Int {
+    print("downcast of \(downcastedValue) successful")
+}
+else {
+    print("value not an Int")
+}
+
+// prints "value not an Int"
+```
 
 ## Mirror
 ```swift
