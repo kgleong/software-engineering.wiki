@@ -9,6 +9,7 @@
 * [Closures](#closures)
 * [Type Casting](#type-casting)
 * [Mirror](#mirror)
+* [Preprocessor Directives](#preprocessor-directives)
 
 ## General References
 * Apple Developer Resources
@@ -591,3 +592,21 @@ if Mirror(reflecting: someSet).subjectType == Set<String>.self {
 ### References
 * [Mirror - Apple Developer](https://developer.apple.com/library/ios/documentation/Swift/Reference/Swift_Mirror_Structure/index.html)
 
+## Preprocessor Directives
+
+```swift
+/*
+    Groups methods.  Similar to the `#pragma mark` ObjC preprocessor.
+    Adding a `-` adds a separator line.
+*/
+
+// MARK: - UITableViewDataSource protocol methods
+
+/* Marks sections of code that have unfinished work */
+// TODO: Add ability to edit customer data.
+
+/* Marks sections of code that contain bugs */
+// FIXME: Runtime error occurs if user is missing.
+```
+
+Preprocessor directives increase readability.  In XCode, methods are grouped by these directives when viewing a quick view of a class.
