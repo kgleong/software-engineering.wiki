@@ -1,4 +1,6 @@
 # Concurrency
+* [Grand Central Dispatch](#grand-central-dispatch)
+* [Async Network Calls](#async-network-calls)
 
 ## Grand Central Dispatch
 
@@ -8,8 +10,10 @@ dispatch_async(
 ) { print("Async Operation") }
 ```
 
+* `dispatch_async`
+
 * `dispatch_get_global_queue`
-    * arg1: name of the queue to use.
+    * arg1: the queue to use. This is an `Int`.
     * arg2: always 0.  This is a placeholder that may be used in the future by Apple.
 
 ### References
