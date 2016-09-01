@@ -1,0 +1,32 @@
+# Concurrency
+
+## Grand Central Dispatch
+
+```swift
+dispatch_async(
+    dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0)
+) { print("Async Operation") }
+```
+
+* `dispatch_get_global_queue`
+    * arg1: name of the queue to use.
+    * arg2: always 0.  This is a placeholder that may be used in the future by Apple.
+
+### References
+
+* Apple Developer
+    * [GCD Reference](https://developer.apple.com/library/ios/documentation/Performance/Reference/GCD_libdispatch_Ref/)
+* [Grand Central Dispatch - Ray Wenderlich](https://www.raywenderlich.com/79149/grand-central-dispatch-tutorial-swift-part-1)
+* [GCD 101 - Hacking With Swift](https://www.hackingwithswift.com/read/9/3/gcd-101-dispatch_async)
+
+## Async Network calls
+
+```swift
+```
+
+### References
+
+* [Simple REST with Swift - Grok Swift](https://grokswift.com/simple-rest-with-swift/)
+* [Making a network request in Swift - Treehouse](http://blog.teamtreehouse.com/making-network-request-swift)
+* [How to make an HTTP call in Swift - Stack Overflow](http://stackoverflow.com/questions/24016142/how-to-make-an-http-request-in-swift)
+
