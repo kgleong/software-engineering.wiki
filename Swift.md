@@ -10,6 +10,7 @@
 * [Type Casting](#type-casting)
 * [Mirror](#mirror)
 * [Preprocessor Directives](#preprocessor-directives)
+* [Access Control](#access-control)
 
 ## General References
 * Apple Developer Resources
@@ -610,3 +611,31 @@ if Mirror(reflecting: someSet).subjectType == Set<String>.self {
 ```
 
 Preprocessor directives increase readability.  In XCode, methods are grouped by these directives when viewing a quick view of a class.
+
+## Access Control
+
+### Modules and Source Files
+
+* **Module** - a library or unit of code that can be distributed and used by other applications/clients.
+    * Clients normally need to import modules via the `import` keyword before they can be used..
+* **Source File** - a single file containing Swift source code.
+
+### Access Control Levels
+
+* **Public**
+    * Used to specify the public API or public interface for entities.
+    * Allows entities to be used by source files:
+        * within it's own module.
+        * in other modules if imported into the target module.
+* **Internal**
+* **Private**
+
+
+
+
+
+
+
+
+
+

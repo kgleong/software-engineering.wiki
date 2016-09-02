@@ -28,6 +28,8 @@ dispatch_async(
 ```swift
 ```
 
+### Making an exception for App Transport Security (ATS)
+
 ### References
 
 * [Simple REST with Swift - Grok Swift](https://grokswift.com/simple-rest-with-swift/)
