@@ -618,7 +618,17 @@ Preprocessor directives increase readability.  In XCode, methods are grouped by 
 
 * **Module** - a library or unit of code that can be distributed and used by other applications/clients.
     * Clients normally need to import modules via the `import` keyword before they can be used..
+    * Examples: app bundle, framework
 * **Source File** - a single file containing Swift source code.
+* **Entities** - types and things belonging to those types that can be access controlled.  These include:
+    * types
+        * classes
+        * structs
+        * enumerations
+    * methods
+    * properties
+    * initializers
+    * subscripts
 
 ### Access Control Levels
 
@@ -626,9 +636,34 @@ Preprocessor directives increase readability.  In XCode, methods are grouped by 
     * Used to specify the public API or public interface for entities.
     * Allows entities to be used by source files:
         * within it's own module.
-        * in other modules if imported into the target module.
+        * in other modules if imported into the external module.
 * **Internal**
+    * *Internal* is the default level.
+    * Used when defining the internal API of a module.
+    * Allows entities to be accessible from within the same module.
 * **Private**
+    * Allows access to entities from within the **same source file** only.
+    * Used to encapsulate entities within a source file and hide implementation details.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
