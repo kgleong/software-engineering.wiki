@@ -53,6 +53,68 @@ print(eightBit.max)
 var intFromString = Int("foo") // returns nil
 ```
 
+### Unwrapping
+
+```swift
+var x: Int?
+
+// '!' is required to 'unwrap'  and access the
+// value stored in the optional.
+print("\(x! + 3)")
+```
+
+### Testing for existence
+
+```swift
+var x: Int?
+
+// nil check that still requires unwrapping
+if x != nil {
+    print("\(x! + 3)")
+}
+
+// optional binding
+// the if block is never entered if foo is nil.
+if let foo = x {
+    // No unwrapping needed.
+    print("\(foo + 3)")
+}
+```
+
+When optional binding is used, a new variable is created that is set to the value stored in the optional, as long as the optional is not `nil`.
+
+The new variable's type is the wrapped value's type, so no unwrapping is necessary to access the value.
+
+### Optional chaining
+
+```swift
+class Point {
+    var x: Int
+    var y: Int
+
+    init(x: Int, y: Int) {
+        self.x = x
+        self.y = y
+    }
+}
+
+var myPoint: Point?
+
+myPoint?.x // nil
+
+// produces a compiler error.
+// myPoint is an optional and therefore must be unwrapped
+// or the possibility of a nil value must be accounted for.
+myPoint.x
+
+// Another way to deal with an optional.
+if let point = myPoint {
+    print("\(point.x)")
+}
+```
+
+Adding a `?` after a variable will short circuit
+
 * `intFromString` is of type `Int?`, since a failed integer conversion returns `nil`
 
 ### Testing existence of optional variables

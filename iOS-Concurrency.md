@@ -26,13 +26,17 @@ dispatch_async(
 ## Async Network calls
 
 ```swift
+
 ```
 
 ### Making an exception for App Transport Security (ATS)
 
 ### References
-
-* [Simple REST with Swift - Grok Swift](https://grokswift.com/simple-rest-with-swift/)
+* Grok Swift
+    * [Building URLs with NSURLComponents and NSURLQueryItems - Grok Swift](https://grokswift.com/building-urls/)
+    * [Simple REST with Swift - Grok Swift](https://grokswift.com/simple-rest-with-swift/)
+* [Network Programming - Codepath](https://guides.codepath.com/ios/Network-Programming)
+* [NSURLSession - Ray Wenderlich](https://www.raywenderlich.com/110458/nsurlsession-tutorial-getting-started)
 * [Making a network request in Swift - Treehouse](http://blog.teamtreehouse.com/making-network-request-swift)
 * [How to make an HTTP call in Swift - Stack Overflow](http://stackoverflow.com/questions/24016142/how-to-make-an-http-request-in-swift)
 
