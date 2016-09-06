@@ -28,14 +28,46 @@ The `AppDelegate` is where behavior can be customized at the application level.
 There are numerous lifecycle callbacks that can be customized in the `AppDelegate.swift` file:
 
 ```swift
+    // Called when the application has been launched but is not visible to the user.
     func application(
         application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?
         ) -> Bool {
 
-        // Add any tasks here that should be performed once the application
-        // has launched.
+        // Add any custom tasks here that should be performed once the
+        // application has launched but before the app is displayed to the user.
         return true
+    }
+
+    // Called when an application is about to move to the foreground.
+    func applicationDidBecomeActive(application: UIApplication) {
+        /*
+            Add any prepartion necessary for apps that may be transitioning from
+            the background to foreground.  This might include:
+
+            * restarting any tasks paused in `applicationWillResignActive`
+            * refreshing the UI
+        */
+    }
+
+    /*
+        Called when an app is transitioning from background to foreground.
+
+        More specifically, this method is called while the app transitions from the
+        background to inactive state.
+
+        The main difference between this callback and `applicationDidBecomeActive`:
+
+        `applicationDidBecomeActive` may be called multiple times after an app has
+        moved to the foreground, whereas `applicationWillEnterForeground` is only
+        called once.
+
+        E.g., If the user receives a phone call notification while using the app
+        and dismisses it, only `applicationDidBecomeActive` will be called.
+    */
+    func applicationWillEnterForeground(application: UIApplication) {
+        // Reverse any changes made upon entering the background state.
+        // This is a good place to restore state.
     }
 
     func applicationWillResignActive(application: UIApplication) {
@@ -46,24 +78,21 @@ There are numerous lifecycle callbacks that can be customized in the `AppDelegat
         // For games, this is a good place to pause gameplay.
     }
 
+    // TODO
     func applicationDidEnterBackground(application: UIApplication) {
         // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
         // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
     }
 
+    // TODO
     func applicationWillTerminate(application: UIApplication) {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     }
 
-    func applicationWillEnterForeground(application: UIApplication) {
-        // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
-    }
-
-    func applicationDidBecomeActive(application: UIApplication) {
-        // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
-    }
-
 ```
+
+### References
+* [applicationWillEnterForeground vs applicationDidBecomeActive - Stack Overflow](http://stackoverflow.com/questions/3712979/applicationwillenterforeground-vs-applicationdidbecomeactive-applicationwillre)
 
 ## View Controllers
 
