@@ -1,4 +1,5 @@
 # Swift
+
 * [Constants and Variables](#constants-and-variables)
 * [Types](#types)
 * [Tuples](#tuples)
