@@ -7,7 +7,7 @@
 
 An application will always be in one of the following states:
 
-| foo | bar |
+| State | Description |
 | --- | --- |
 | **Not running** | The app has not been launched, or was launched but terminated by the system. |
 | **Inactive** | The app is in the foreground, not receiving events, but may be executing code.  Apps normally will enter this state as it transitions to or from the *Active* state. |
@@ -15,7 +15,7 @@ An application will always be in one of the following states:
 | **Background** | The app is in the background, and able to execute code. Apps will transition to this state before entering the *Suspended* state.  Apps may request for more time in the *Background* state from the operating system if needed.|
 | **Suspended** | The app is in the background and not executing code. The app is still in memory, but unable to perform any instructions.  The operating system will not send any notifications to the app when transitioning an app to this state.  Any suspended apps are prime candidates to be purged from memory in favor of foreground apps if memory is low.|
 
-![iOS App Life Cyle](images/ios_life_cycle.png)
+[[https://github.com/kgleong/software-engineering/blob/master/images/ios_app_life_cycle.png|alt=iOS app life cycle]]
 
 ### References
 * Apple Developer
