@@ -7,6 +7,7 @@
 
 An application will always be in one of the following states:
 
+|---|---|
 | **Not running** | The app has not been launched, or was launched but terminated by the system. |
 | **Inactive** | The app is in the foreground, not receiving events, but may be executing code.  Apps normally will enter this state as it transitions to or from the *Active* state. |
 | **Active** | The app is in the foreground, and able to receive events and execute code. |
