@@ -5,6 +5,26 @@
 
 ## App Life Cycle
 
+### Main
+
+Every iOS application has a `main` function that returns an instance of `UIApplicationMain`.
+
+```swift
+#import <UIKit/UIKit.h>
+#import "AppDelegate.h"
+
+int main(int argc, char * argv[])
+{
+    @autoreleasepool {
+        // Registers the `AppDelegate` class to receive life cycle callbacks.
+        return UIApplicationMain(argc, argv, nil, String(AppDelegate);
+    }
+}
+```
+
+
+### Life Cycle States
+
 An application will always be in one of the following states:
 
 | State | Description |
@@ -28,7 +48,9 @@ The `AppDelegate` is where behavior can be customized at the application level.
 There are numerous lifecycle callbacks that can be customized in the `AppDelegate.swift` file:
 
 ```swift
-    // Called when the application has been launched but is not visible to the user.
+    /*
+        Called when the application has been launched but is not visible to the user.
+    */
     func application(
         application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?
@@ -70,28 +92,63 @@ There are numerous lifecycle callbacks that can be customized in the `AppDelegat
         // This is a good place to restore state.
     }
 
+    /*
+        This method will run when the application is interrupted.
+        E.g., there is an incoming phone call/SMS message, or the user
+        quits the application or switches to another application.
+    */
     func applicationWillResignActive(application: UIApplication) {
-        // This method will run when the application is interrupted.
-        // E.g., there is an incoming phone call/SMS message, or the user
-        // quits the application or switches to another application.
-
         // For games, this is a good place to pause gameplay.
     }
 
-    // TODO
+    /*
+        This method is called when the app has transitioned to the
+        background.
+
+        Code in this method is given approximately 5 seconds to complete.
+        If this method does not return in the given timeframe, the app is
+        terminated and removed from memory.
+
+        If more time is needed, `beginBackgroundTaskWithExpirationHandler`
+        can be used to request more time.
+    */
     func applicationDidEnterBackground(application: UIApplication) {
-        // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
-        // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
+        /*
+            It's common to perform the following tasks here:
+                * Any necessary UI adjustments/updates.
+                * Release shared resources.
+                * Aysnchronously save state so that the app state can be restored
+                    when the app comes back to the foreground.
+                * Invalidate timers.
+
+            Code here should return as quickly as possible due to the time
+            restraints that the system places on the run time of this method.
+
+            Saving state should be done asynchronously on another thread.
+        */
     }
 
-    // TODO
+    /*
+        Called when an app is about to be purged from memory.
+
+        This may be a result of the user terminating the app or the system killing
+        the app to free up memory.
+
+        Similar to `applicationDidEnterBackground`, this method must return within
+        approximately 5 seconds.
+
+        This method is NOT called if the app has already been suspended.
+    */
     func applicationWillTerminate(application: UIApplication) {
-        // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
+        // Perform any necessary clean up or state persistence.
     }
 
 ```
 
 ### References
+* Apple Developers
+    * [UIApplicationDelegate](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html)
+    * [Background execution](https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/BackgroundExecution/BackgroundExecution.html)
 * [applicationWillEnterForeground vs applicationDidBecomeActive - Stack Overflow](http://stackoverflow.com/questions/3712979/applicationwillenterforeground-vs-applicationdidbecomeactive-applicationwillre)
 
 ## View Controllers
