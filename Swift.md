@@ -449,6 +449,65 @@ func mathFunctionFactory(name: String) -> (Int, Int) -> Int {
 mathFunctionFactory("multiply")(5, 6) // 30
 ```
 
+### Function Names
+
+```swift
+// foo
+func foo() {
+}
+
+// foo(_:)
+func foo(name: String) {
+}
+
+// foo(_:lastName:)
+func foo(firstName: String, lastName: String) {
+}
+
+// foo(firstName:lastName:)
+func foo(firstName firstName: String, lastName: String) {
+}
+
+
+/*
+    Note: the function name is the same regardless
+    of return type
+*/
+
+// foo(_:)
+func foo(name: String) -> String{
+    return name
+}
+```
+
+Function names are used when specifying selectors via the `#selector()` syntax.
+
+The function name for the `foo` function above without arguments is `foo`.
+
+Unless an external parameter name is given, the first parameter name is replaced with an underscore `_`.
+
+Return types are not included in the function signature, since two functions cannot be defined that differ only by return type.
+
+See example below.
+
+```swift
+func foo() -> Int { return 5 }
+func foo() -> String { return "a" }
+
+/*
+    This results in the following compile error:
+    error: ambiguous use of 'foo()'
+    foo()
+    ^
+    note: found this candidate
+    func foo() -> Int { return 5 }
+         ^
+    note: found this candidate
+    func foo() -> String { return "a" }
+*/
+foo()
+```
+
 ### Nested Functions
 
 Functions can be defined within another function, giving it access to variables
