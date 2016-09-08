@@ -1,6 +1,7 @@
 # Swift
 
 * [Constants and Variables](#constants-and-variables)
+* [Control Flow](#control-flow)
 * [Types](#types)
 * [Tuples](#tuples)
 * [Optionals](#optionals)
@@ -20,6 +21,7 @@
 * [Understanding Swift - Codepath](https://guides.codepath.com/ios/Understanding-Swift)
 
 ## Constants and Variables
+
 ```swift
 let defaultName = "John Doe"
 var name = "Abraham Lincoln"
@@ -31,7 +33,37 @@ let name = "Abraham", lastName = "Lincoln"
 * Constants are defined using `let`.
 * Variables that can change are declared with `var`.
 
+## Control Flow
+
+### `guard` statements
+
+```swift
+var foo: String?
+
+func myFunc() {
+    // Allows `unwrappedFoo` to be used in the same scope
+    // after the guard statement.
+    guard let unwrappedFoo = foo else {
+        print("foo is nil")
+        return
+    }
+    print("\(unwrappedFoo)")
+}
+
+myFunc()
+```
+
+Guard statements are used to shift control away from the current scope if a condition is not met.
+
+The `else` clause of a guard statement is required, and must transfer control away from the enclosing scope using one of the following instructions:
+* `return`
+* `break`
+* `continue`
+* `throw`
+* call a function with a `@noreturn` attribute, which tells the compiler that current scope will not be returning a value to its caller.
+
 ## Types
+
 * Can be explicitly provided via `:<Type>`.  E.g., `let name: String = "Abraham Lincoln"`
 * Without an explicit type, the compiler will choose a type based on the value given at definition.
 * Type Aliases
