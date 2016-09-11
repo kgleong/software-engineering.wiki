@@ -2,7 +2,7 @@
 
 ## Cocoa Pods
 
-Search for third party packages here: [https://cocoapods.org/](https://cocoapods.org/).
+Search for third party packages at [https://cocoapods.org/](https://cocoapods.org/).
 
 ## Libraries
 
