@@ -3,7 +3,9 @@
 
 # Framework
 * [[iOS Framework Basics]]
+* [[iOS App Startup]]
 * [[iOS Lifecycle]]
+* [[iOS ViewControllers]]
 * [[iOS Concurrency]]
 * [[iOS Third Party Libraries]]
 
