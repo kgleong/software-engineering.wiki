@@ -13,6 +13,8 @@
 * [Mirror](#mirror)
 * [Preprocessor Directives](#preprocessor-directives)
 * [Access Control](#access-control)
+* [Classes and Structures](#classes-and-structures)
+* [Properties](#properties)
 
 ## General References
 * Apple Developer Resources
@@ -798,6 +800,233 @@ Preprocessor directives increase readability.  In XCode, methods are grouped by 
 * **Private**
     * Allows access to entities from within the **same source file** only.
     * Used to encapsulate entities within a source file and hide implementation details.
+
+## Classes and Structures
+
+## Properties
+
+### Stored Properties
+
+```swift
+struct Greeting {
+    let salutation: String // Constant property
+    var name: String // Variable property
+
+    func sayHello() {
+        print("\(salutation) \(name)")
+    }
+}
+
+// Structs provide a default initializer for all properties.
+var greeting = Greeting(salutation: "Hi", name: "Bob")
+greeting.name = "Earl"
+
+greeting.sayHello() // Hi Earl
+```
+
+Stored properties can be initialized when they're defined, during initialization, or through a setter.
+
+```swift
+let greeting = Greeting(salutation: "Hi", name: "Bob")
+
+// Compile error: cannot assign to property: 'greeting' is a 'let' constant
+greeting.name = "Earl"
+```
+
+The above code produces a compile error, because the properties of a constant instance are also immutable.
+
+### Lazy Stored Properties
+
+```swift
+class Calculator {
+    // Does not initialize view unless display() is called.
+    lazy var view = View()
+
+    func backgroundCalculation() { print("Performing calculation...") }
+
+    func display() { view.render() }
+}
+
+class View {
+    init() { print("Loading view...") }
+
+    func render() { print("Displaying view...") }
+}
+
+let calculator = Calculator()
+calculator.backgroundCalculation()
+calculator.display()
+
+/*
+    Output:
+
+    Performing calculation...
+    Loading view...
+    Displaying view...
+*/
+```
+
+Without the `lazy` keyword, the `View` instance would be instantiated upon initialization of the `Calculator` instance and the output would be:
+
+```
+Loading view...
+Performing calculation...
+Displaying view...
+```
+
+Lazy properties are useful when:
+* Initialization of the property is expensive.
+* The property has external dependencies that may not be fulfilled until after initialization of the instance.
+
+### Computed Properties
+
+```swift
+class Order {
+    var subtotal: Double
+    private var taxRate: Double
+
+    init(subtotal: Double, taxRate: Double) {
+        self.subtotal = subtotal
+        self.taxRate = taxRate
+    }
+
+    var total: Double {
+        get {
+            return subtotal * (taxRate + 1)
+        }
+
+        set(newTotal) {
+            subtotal = newTotal / (1 + taxRate)
+        }
+    }
+}
+
+let order = Order(subtotal: 10.00, taxRate: 0.1)
+print("\(order.total)")
+order.total = 22.00
+print("\(order.subtotal)")
+
+/*
+    Output:
+    11.0
+    20.0
+*/
+```
+
+Computed properties do not store values in instance variables, but can be accessed and set like stored properties.
+
+A `getter` and/or `setter` can be defined for a computed property that executes a block when the property is retrieved or set.
+
+If only a getter is defined, the computed property above can omit the `get` keyword:
+
+```swift
+var total: Double {
+    return subtotal * (taxRate + 1)
+}
+```
+
+Also, setters provide a default argument called `newValue` if a named parameter is not necessary:
+
+```
+var total: Double {
+    set {
+        subtotal = newValue / (1 + taxRate)
+    }
+}
+```
+
+### Property Observers
+
+```swift
+class Person {
+    var name: String {
+        // Called before the property is set
+        // `newValue` can be used if no named parameter is specified
+        willSet(newName) {
+            print("changing to: \(newName)")
+            print("name is currently: \(name)")
+        }
+
+        // Called after the property is set
+        // `oldValue` can be used if no named parameter is specified
+        didSet(oldName) {
+            print("name was: \(oldName)")
+            print("name is currently: \(name)")
+        }
+    }
+
+    init(name: String) {
+        self.name = name
+    }
+}
+
+var person = Person(name: "Abraham Lincoln")
+person.name = "Martin Luther King Jr."
+
+/*
+    Output:
+    changing to: Martin Luther King Jr.
+    name is currently: Abraham Lincoln
+    name was: Abraham Lincoln
+    name is currently: Martin Luther King Jr.
+*/
+
+```
+
+The `willSet` and `didSet` observers can be defined for the following types of properties:
+* non-lazy stored properties defined in the enclosing class
+* inherited stored and computed properties, via property overriding in the subclass.
+
+Computed properties defined in the enclosing class can add observer behavior in the setter block.
+
+### Type Properties (Static properties)
+
+```swift
+class Person {
+    static var lifeExpectancy = 80.3
+    static var lifespans: [Double] = [Double]()
+
+    // The `class` keyword allows subclasses to override this.
+    class var averageLifeExpectancy: Double {
+        var total: Double = 0
+
+        if lifespans.count == 0 {
+            return 0.0
+        }
+
+        for lifespan in lifespans {
+            total += lifespan
+        }
+
+        return total / Double(lifespans.count)
+    }
+}
+
+Person.lifespans.appendContentsOf([100.0, 80.0])
+print("\(Person.averageLifeExpectancy)") // Prints "90.0"
+
+class Asian: Person {
+    // If the super class used `static` instead of `class`, a
+    // `class var overrides a 'final' class var` compiler error is thrown
+    override class var averageLifeExpectancy: Double {
+        return 75.0
+    }
+}
+
+print("\(Asian.averageLifeExpectancy)") // Prints "75.0"
+```
+
+Type properties exist at the type level, and are shared by all instances.
+
+Stored static properties cannot be overriden by subclasses, but computed properties can allow overriding via the `class` keyword.
+
+
+
+
+
+
+
+
 
 
 
