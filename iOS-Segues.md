@@ -4,11 +4,11 @@
 
 | Name | Description |
 | ---- | ----------- |
-| *show* | Adds the destination view controller onto the navigation controller's stack.  The destination view controller's view is made visible, and a back button is added, which allows navigation back to the previous (source) view controller. |
-| *show detail* | |
-| *present modally* | |
-| *popover presentation* | |
-| *custom* | |
+| **show** | Adds the destination view controller onto the navigation controller's stack.  The destination view controller's view is made visible, and a back button is added, which allows navigation back to the previous (source) view controller. |
+| **show detail** | |
+| **present modally** | |
+| **popover presentation** | |
+| **custom** | |
 
 ### References
 * [Selection Segue Types - StackOverflow](http://stackoverflow.com/questions/25966215/whats-the-difference-between-all-the-selection-segues)
