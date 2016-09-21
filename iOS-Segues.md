@@ -25,8 +25,8 @@ override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
 
             // Table views return the selected index path, which can be
             // used to pass the correct item to the detail view controller.
-            if selectedRow = itemsTableView.indexPathForSelectedRow {
-                itemDetailViewController.item = items[selectedRow]
+            if selectedIndexPath = itemsTableView.indexPathForSelectedRow {
+                itemDetailViewController.item = items[selectedIndexPath.row]
             }
         }
     }
