@@ -1,5 +1,10 @@
 # Auto Layout
 
+## Content Size
+
+### References
+* [Content Sizing Priorities](http://krakendev.io/blog/autolayout-magic-like-harry-potter-but-real)
+
 ## Top and Bottom Layout Guides
 
 The *bottom layout guide* refers to the bottom of the view.
@@ -8,20 +13,29 @@ For example, if a view is sitting on top of a tab bar, then the *bottom layout g
 
 ## Stack Views
 
+Stack views have the following attributes:
+
+* **axis** - specifies the layout of the stack view, which can be either vertical or horizontal.
+* **alignment** - specifies how subviews are aligned within the stack view.
+* **distribution** - specifies how subview size and position will be determined.
+* **spacing** - numerical value that specifies the spacing in points between subviews.
+
 |Attribute Name|Value|Description|
 |--------------|-----|-----------|
-|alignment| Fill | |
-|alignment| Top, Center, Bottom | |
-|alignment| [First \| Last] Baseline | |
-|distribution| Equal Centering| |
-|distribution| Equal Spacing | |
-|distribution| Fill | |
-|distribution| Fill Evenly | |
-|distribution| Fill Proportionally| |
+|alignment| Fill | For the dimension that the stack view isn't managing, subviews will fill it completely.  E.g., for a vertical stack view, the subviews will fill the entire width.|
+|alignment| Top, Center, Bottom (Horizontal) or Leading, Center, Trailing (Vertical) | |
+|alignment| [First \| Last] Baseline | Aligns the specified baseline for all subviews.  For multiline text, this aligns either the first or last lines.|
+|distribution| Equal Centering| Request that the centers of each subview are equally spaced.|
+|distribution| Equal Spacing | All subviews will be equally spaced apart, but will not be resized |
+|distribution| Fill | One of the subviews is given priority based on the *content hugging properties* of all subviews. This subview is allotted most of the space, while the remaining subviews retain their defined sizes. |
+|distribution| Fill Evenly | All subviews will be sized to take up an equal amount of space.  All of the stack view's space will be used.|
+|distribution| Fill Proportionally| Uses up all the space in the stack view, but keeps subview sizes proportionally equal to each other.  For example, if one view is twice as large as another, the stack view will keep that proportion when scaling|
 
 
 ### References
 * [Stack Views - App Coda](http://www.appcoda.com/learnswift/stack-views.html)
+* [UIStackView Distribution Types - Hacking With Swift](https://www.hackingwithswift.com/example-code/uikit/what-are-the-different-uistackview-distribution-types)
+* [UIStackView Demystified - Raizlabs](https://www.raizlabs.com/dev/2016/04/uistackview/)
 
 
 ## References
