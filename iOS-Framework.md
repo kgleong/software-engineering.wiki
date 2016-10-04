@@ -28,6 +28,7 @@
 ## Interaction
 
 * [[iOS Gesture Recognizers]]
+* [[iOS Animations]]
 
 # Languages
 * [Swift](Swift) - Basics of the Swift language.

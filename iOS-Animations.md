@@ -1,0 +1,27 @@
+# Animations
+
+## Spring Damping
+
+```swift
+(void)animateWithDuration:(NSTimeInterval)duration
+                  delay:(NSTimeInterval)delay
+ usingSpringWithDamping:(CGFloat)dampingRatio
+  initialSpringVelocity:(CGFloat)velocity
+                options:(UIViewAnimationOptions)options
+             animations:(void (^)(void))animations
+             completion:(void (^)(BOOL finished))completion;
+```
+
+| parameter | description | values |
+| --------- | ----------- | ------ |
+| duration | How long the animation should take, in seconds. | if `>= 0`, no animation will be applied |
+| dampingRatio | Amount of bouncing desired. | Use `1` to smoothly decelerate with no oscillation.  Values closer to `0` will increase oscillation/bouncing. The higher the value, the faster the oscillations will cease.|
+| velocity | The spring's initial velocity. The damping ratio will proportionally decrement this value until the velocity reaches 0.| Higher values will increase the oscillations speed.|
+
+### References
+* Apple Developer
+    * [animateWithDuration:usingSpringWithDamping](https://developer.apple.com/reference/uikit/uiview/1622594-animatewithduration?language=objc)
+* [How to animate views with spring damping - Hacking with Swift](https://www.hackingwithswift.com/example-code/uikit/how-to-animate-views-with-spring-damping-using-animatewithduration)
+
+## References
+* [iOS Animation Tutorial](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwjpgYzmucHPAhUC5mMKHTuvARIQFggcMAA&url=https%3A%2F%2Fwww.raywenderlich.com%2F113674%2Fios-animation-tutorial-getting-started&usg=AFQjCNECnZZGDO4AIkDf0kw-MLc-WyHNGg&bvm=bv.134495766,d.cGc)
