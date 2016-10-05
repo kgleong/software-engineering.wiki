@@ -451,25 +451,24 @@ func mathFunctionFactory(name: String) -> (Int, Int) -> Int {
 mathFunctionFactory("multiply")(5, 6) // 30
 ```
 
-### Function Names
+### Function Names and Selector Syntax
 
 ```swift
-// foo
+// #selector(foo)
 func foo() {
 }
 
-// foo(_:)
+// #selector(foo(_:))
 func foo(name: String) {
 }
 
-// foo(_:lastName:)
+// #selector(foo(_:lastName:))
 func foo(firstName: String, lastName: String) {
 }
 
-// foo(firstName:lastName:)
+// #selector(foo(firstName:lastName:))
 func foo(firstName firstName: String, lastName: String) {
 }
-
 
 /*
     Note: the function name is the same regardless

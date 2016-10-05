@@ -11,19 +11,22 @@
 * Performance
     * [[iOS Concurrency]]
 
-* [[iOS Third Party Libraries]]
+## Third party Libraries
+
+* [[iOS Third Party Libraries]] - A list of popular libraries
+* [[iOS CocoaPods]]
 
 ## Controllers
 
 * [[iOS View Controllers]]
 * [[iOS Segues]]
 
-
 ## Views
 
 * [[iOS UIScrollView]]
 * [[iOS Auto Layout]]
     * [[iOS View Format Language]]
+* [[iOS Custom Views]]
 
 ## Interaction
 

@@ -1,9 +1,5 @@
 # Third Party Libraries for iOS
 
-## Cocoa Pods
-
-Search for third party packages at [https://cocoapods.org/](https://cocoapods.org/).
-
 ## Libraries
 
 | Name | Description |
