@@ -15,6 +15,7 @@
 * [Access Control](#access-control)
 * [Classes and Structures](#classes-and-structures)
 * [Properties](#properties)
+* [Filter, Map, Reduce](#filter,-map,-and-reduce)
 
 ## General References
 * Apple Developer Resources
@@ -1019,7 +1020,10 @@ Type properties exist at the type level, and are shared by all instances.
 
 Stored static properties cannot be overriden by subclasses, but computed properties can allow overriding via the `class` keyword.
 
+## Filter, Map, and Reduce
 
+### References
+* [Swift map, filter, reduct - Use Your Loaf](http://useyourloaf.com/blog/swift-guide-to-map-filter-reduce/)
 
 
 

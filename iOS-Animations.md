@@ -14,7 +14,7 @@
 
 | parameter | description | values |
 | --------- | ----------- | ------ |
-| duration | How long the animation should take, in seconds. | if `>= 0`, no animation will be applied |
+| duration | How long the animation should take, in seconds. | if `<= 0`, no animation will be applied |
 | dampingRatio | Amount of bouncing desired. | Use `1` to smoothly decelerate with no oscillation.  Values closer to `0` will increase oscillation/bouncing. The higher the value, the faster the oscillations will cease.|
 | velocity | The spring's initial velocity. The damping ratio will proportionally decrement this value until the velocity reaches 0.| Higher values will increase the oscillations speed.|
 
