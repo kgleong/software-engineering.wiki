@@ -32,3 +32,26 @@
 
 ### References
 * [Building Custom Views with IBDesignable - Think and Build](http://www.thinkandbuild.it/building-custom-ui-element-with-ibdesignable/)
+
+## Navigation Controller interactions
+
+### Extending the view under the navigation bar
+
+```swift
+var viewController = UIViewController()
+
+// The top of the view will be under the status bar the navigation bar,
+// if present.
+viewController.edgesForExtendedLayout = UIRectEdge.None
+
+// The root view fills the entire screen, including under the status bar and
+// under a navigation bar if present.
+viewController.edgesForExtendedLayout = UIRectEdge.All
+```
+
+[All `UIRectEdge` values](https://developer.xamarin.com/api/type/UIKit.UIRectEdge/)
+
+#### References
+
+* [`edgesForExtendedLayout`-StackOverflow](http://stackoverflow.com/questions/18798792/explaining-difference-between-automaticallyadjustsscrollviewinsets-extendedlayo)
+
