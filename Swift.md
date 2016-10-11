@@ -15,7 +15,7 @@
 * [Access Control](#access-control)
 * [Classes and Structures](#classes-and-structures)
 * [Properties](#properties)
-* [Filter, Map, Reduce](#filter,-map,-and-reduce)
+* [Filter, Map, Reduce](#filter-map-and-reduce)
 
 ## General References
 * Apple Developer Resources
@@ -1022,8 +1022,29 @@ Stored static properties cannot be overriden by subclasses, but computed propert
 
 ## Filter, Map, and Reduce
 
+### Filter
+
+```swift
+let myArray = [1, 2, 3, 4, 5]
+
+// Keep even numbers
+myArray.filter() {
+    (element: Int) -> Bool in
+    element % 2 == 0
+}
+```
+
+Shorthand notation:
+
+```swift
+myArray.filter { element in element % 2 == 0 }
+
+// Numbered argument syntax
+myArray.filter { $0 % 2 == 0 }
+```
+
 ### References
-* [Swift map, filter, reduct - Use Your Loaf](http://useyourloaf.com/blog/swift-guide-to-map-filter-reduce/)
+* [Swift map, filter, reduce - Use Your Loaf](http://useyourloaf.com/blog/swift-guide-to-map-filter-reduce/)
 
 
 
