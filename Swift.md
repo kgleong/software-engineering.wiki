@@ -16,6 +16,7 @@
 * [Classes and Structures](#classes-and-structures)
 * [Properties](#properties)
 * [Filter, Map, Reduce](#filter-map-and-reduce)
+* [Regular Expressions](#regular-expressions)
 
 ## General References
 * Apple Developer Resources
@@ -1044,7 +1045,16 @@ myArray.filter { $0 % 2 == 0 }
 ```
 
 ### References
+
 * [Swift map, filter, reduce - Use Your Loaf](http://useyourloaf.com/blog/swift-guide-to-map-filter-reduce/)
+
+## Regular Expressions
+
+### References
+
+* Apple Developer
+    * [NSRegularExpression](https://developer.apple.com/reference/foundation/nsregularexpression)
+* [NSRange - NSHipster](http://nshipster.com/nsrange/)
 
 
 
