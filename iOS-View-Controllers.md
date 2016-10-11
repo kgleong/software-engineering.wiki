@@ -51,6 +51,7 @@ func application(application: UIApplication, didFinishLaunchingWithOptions launc
     * [UIScreen](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIScreen_Class/)
     * [UIWindow](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIWindow_Class/)
 * [How is the main UIWindow Instantiated - StackOverflow](http://stackoverflow.com/questions/16445709/in-an-appdelegate-how-is-the-main-uiwindow-instantiated)
+* [makeKeyAndVisible - StackOverflow](http://stackoverflow.com/questions/25260290/makekeywindow-vs-makekeyandvisible)
 
 ## TabBarViewController
 
