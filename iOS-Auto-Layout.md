@@ -10,12 +10,6 @@
 ### References
 * [Fixed width or height constraint - Happy Team Labs](https://happyteamlabs.com/blog/ios-fixed-height-width-constraint-autolayout/)
 
-## Visual Format Language
-
-### References
-* Apple Developer
-    * [Visual Format Language](https://developer.apple.com/library/content/documentation/UserExperience/Conceptual/AutolayoutPG/VisualFormatLanguage.html)
-
 ## Layout Anchors
 
 ### References

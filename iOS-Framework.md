@@ -26,6 +26,7 @@
 * [[iOS UIScrollView]]
 * [[iOS Auto Layout]]
     * [[iOS View Format Language]]
+* [[iOS UISearchBar]]
 * [[iOS UIView]]
 * [[iOS Fonts]]
 
