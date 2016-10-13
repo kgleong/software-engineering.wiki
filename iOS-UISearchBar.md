@@ -22,6 +22,12 @@ class MyController: UIViewController, UISearchBarDelegate {
 }
 ```
 
+## Embedding `UISearchBar` in Navigation Bar
+
+### References
+
+* [UISearchBar in Navigationbar - StackOverflow](http://stackoverflow.com/questions/5095477/uisearchbar-in-navigationbar)
+
 ## References
 
 * [ResignFirstResponder vs endEditing - StackOverflow](http://stackoverflow.com/questions/29882775/resignfirstresponder-vs-endediting-for-keyboard-dismissal)
