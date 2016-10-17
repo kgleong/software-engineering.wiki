@@ -27,9 +27,9 @@
 * [[iOS Auto Layout]]
     * [[iOS View Format Language]]
 * [[iOS UISearchBar]]
+* [[iOS UITabBar]]
 * [[iOS UIView]]
 * [[iOS Fonts]]
-
 
 ## Interaction
 
