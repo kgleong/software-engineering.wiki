@@ -1,6 +1,11 @@
 # `UITabBar`
 * [Creating a UITabBarController programatically](#Creating-a-UITabBarController-programatically)
 
+## Customizing `UITabBar`
+
+### References
+* [Tab bar custom color - StackOverflow](http://stackoverflow.com/questions/30041127/ios-8-tab-bar-item-background-colour)
+
 ## Creating a UITabBarController programatically
 
 In `AppDelegate`, instantiate the custom tab bar controller:
