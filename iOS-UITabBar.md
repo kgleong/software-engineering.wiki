@@ -5,6 +5,7 @@
 
 ### References
 * [Tab bar custom color - StackOverflow](http://stackoverflow.com/questions/30041127/ios-8-tab-bar-item-background-colour)
+* [Customize tab bar background - AppCoda](http://www.appcoda.com/ios-programming-how-to-customize-tab-bar-background-appearance/)
 
 ## Creating a UITabBarController programatically
 
