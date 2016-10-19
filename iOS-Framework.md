@@ -25,11 +25,12 @@
 
 * [[iOS UIScrollView]]
 * [[iOS Auto Layout]]
-    * [[iOS View Format Language]]
+    * [[iOS Visual Format Language]]
+* [[iOS Fonts]]
+* [[iOS Images]]
 * [[iOS UISearchBar]]
 * [[iOS UITabBar]]
 * [[iOS UIView]]
-* [[iOS Fonts]]
 
 ## Interaction
 
