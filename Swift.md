@@ -95,6 +95,7 @@ myFunc()
 * Without an explicit type, the compiler will choose a type based on the value given at definition.
 * Type Aliases
     * Types can be aliased for increased readability.
+
 ```swift
 typealias eightBit = UInt8
 
