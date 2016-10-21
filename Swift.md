@@ -66,6 +66,29 @@ The `else` clause of a guard statement is required, and must transfer control aw
 * `throw`
 * call a function with a `@noreturn` attribute, which tells the compiler that current scope will not be returning a value to its caller.
 
+Guard statements can also unwrap multiple optionals by separating the unwrap statements by commas.
+
+The `else` clause will be run if any of the optionals were not able to be unwrapped successfully.  I.e., if any of the optionals are `nil`.
+
+```swift
+var foo: String? = "foo"
+var bar: String?
+
+func myFunc() {
+    guard
+        let foo = foo,
+        let bar = bar
+    else {
+        return
+    }
+
+    print("\(foo) and \(bar) unwrapped")
+}
+
+// Does not print anything since bar is nil.
+myFunc()
+```
+
 ## Types
 
 * Can be explicitly provided via `:<Type>`.  E.g., `let name: String = "Abraham Lincoln"`

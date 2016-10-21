@@ -120,3 +120,4 @@ func onNowPlayingComplete(data: NSData?, response: NSURLResponse?, error: NSErro
     * [UIApplicationDelegate](https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIApplicationDelegate_Protocol/index.html)
     * [Background execution](https://developer.apple.com/library/ios/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/BackgroundExecution/BackgroundExecution.html)
 * [applicationWillEnterForeground vs applicationDidBecomeActive - Stack Overflow](http://stackoverflow.com/questions/3712979/applicationwillenterforeground-vs-applicationdidbecomeactive-applicationwillre)
+* [Multithreading in iOS - Codepath](https://guides.codepath.com/ios/Multithreading-in-iOS)
