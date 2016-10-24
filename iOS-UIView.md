@@ -1,5 +1,18 @@
 # `UIView`
 
+## Positiong properties
+
+|Name|Description|Example|
+|----|-----------|-------|
+|`frame`|Origin and position relative to its parent|`CGRectMake(10, 10, 320, 480)` - Origin: `(10, 10)` with width `320` and height `480`|
+|`bounds`|Same as frame, except the origin is always `(0, 0)`. Usually used when the origin is not needed/relevant to the task being performed.  Subviews can also be clipped by a parent view's bounds to prevent overflow.|`CGRectMake(0, 0, 320, 480)`|
+|`center`|Recommended way to reposition views.|`view.center = CGPointMake(100, 100)`|
+
+### References
+
+* [How to center a subview - StackOverflow](http://stackoverflow.com/questions/11251988/how-to-center-a-subview-of-uiview)
+
+
 ## Initializers
 
 ### References

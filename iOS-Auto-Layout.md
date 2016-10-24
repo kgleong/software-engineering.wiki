@@ -7,6 +7,11 @@
 
 ## Constraints
 
+### Setting up constraints
+
+* Constraints should be set up in `loadView` or `viewDidLoad`.  Use `viewDidLoad` if constraints neeed to be added after dynamic content has been laid out.
+* `updateConstraints()` - `UIView` method primarily used to batch update the contraints for multiple views.  Overriding this method is rarely done.
+
 ### References
 * [Fixed width or height constraint - Happy Team Labs](https://happyteamlabs.com/blog/ios-fixed-height-width-constraint-autolayout/)
 

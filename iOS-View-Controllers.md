@@ -1,6 +1,45 @@
 # View Controllers
 * [Changing the root view controller](#Changing-the-root-view-controller)
 
+## Lifecycle Methods
+
+### `viewWillAppear`
+
+```swift
+override func viewWillAppear(animated: Bool) {
+    // Start any tasks such as polling timers.
+    // E.g., a poller that fetching images from an external service.
+    super.viewWillAppear(animated)
+}
+```
+
+### `didReceiveMemoryWarning`
+
+```swift
+override func didReceiveMemoryWarning() {
+    /*
+        iOS will send a warning to an app before it kills the app's
+        process.  This is an opportunity to free memory to avoid
+        termination.
+
+        E.g., clearing image caches.
+    */
+    super.didReceiveMemoryWarning()
+}
+```
+
+### `loadView`
+
+```swift
+
+override func loadView() {
+    // Instantiate a custom view and set the controller's root view.
+    let customView = MyCustomView()
+    view = customView
+}
+```
+
+
 ## Changing the root view controller
 
 ```swift
