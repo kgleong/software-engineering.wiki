@@ -1,5 +1,16 @@
 # Auto Layout
 
+* [Creating Views Programatically with AutoLayout](#Creating-Views-Programatically-with-AutoLayout)
+* [Constraints](#constraints)
+* [Layout guides](#layout-guides)
+* [Layout anchors](#layout-anchors)
+* [Content size](#content-size)
+* [Top and Bottom Layout Guides](#top-and-bottom-layout-guides)
+* [Compression resistance](#compression-resistance)
+* [Content hugging](#content-hugging)
+* [Notifications](#notifications)
+* [Stack views](#stack-views)
+
 ## Creating Views Programatically with AutoLayout
 
 ### References
@@ -14,6 +25,14 @@
 
 ### References
 * [Fixed width or height constraint - Happy Team Labs](https://happyteamlabs.com/blog/ios-fixed-height-width-constraint-autolayout/)
+
+## Layout Guides
+
+In iOS 9, layout guides were introduced to replace spacer or dummy views.
+
+### References
+
+* [Goodbye Spacer Views Hello Layout Guides - Use your loaf](http://useyourloaf.com/blog/goodbye-spacer-views-hello-layout-guides/)
 
 ## Layout Anchors
 
@@ -30,6 +49,39 @@
 The *bottom layout guide* refers to the bottom of the view.
 
 For example, if a view is sitting on top of a tab bar, then the *bottom layout guide* will reference the top of the tab bar.
+
+## Compression Resistance
+
+## Content Hugging
+
+## Notifications
+
+### KeyboardWillShowNotification
+
+```swift
+    @IBOutlet weak var bottomConstraint: NSLayoutConstraint!
+    @IBOutlet weak var textField: UITextField!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        NSNotificationCenter
+            .defaultCenter()
+            .addObserver(
+                self,
+                selector: #selector(ViewController.keyboardWillAppear(_:)),
+                name: UIKeyboardWillShowNotification, object: nil
+            )
+    }
+
+    func keyboardWillAppear(notification: NSNotification) {
+        let heightToAdd = (notification.userInfo![UIKeyboardFrameEndUserInfoKey]! as! NSValue)
+                              .CGRectValue().size.height
+
+        self.bottomConstraint.constant += heightToAdd
+
+    }
+```
 
 ## Stack Views
 
