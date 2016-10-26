@@ -59,29 +59,64 @@ For example, if a view is sitting on top of a tab bar, then the *bottom layout g
 ### KeyboardWillShowNotification
 
 ```swift
+import UIKit
+
+class ViewController: UIViewController {
     @IBOutlet weak var bottomConstraint: NSLayoutConstraint!
     @IBOutlet weak var textField: UITextField!
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        /*
+            Register an observer with the `UIKeyboardWillShowNotification`
+            event that will call the specified method when the event occurs.
+        */
         NSNotificationCenter
             .defaultCenter()
             .addObserver(
                 self,
                 selector: #selector(ViewController.keyboardWillAppear(_:)),
-                name: UIKeyboardWillShowNotification, object: nil
+                name: UIKeyboardWillShowNotification,
+                // Allows filtering of notifications by sender.  If
+                // `object` is specified, only notifications sent by that
+                // object are handled.
+                object: nil
             )
     }
 
+    /*
+        Adjust the text field so it sits above the keyboard.
+    */
     func keyboardWillAppear(notification: NSNotification) {
+        /*
+            `userInfo` is a dictionary containing information that the notification passes
+            to its observers.
+
+            `UIKeyboardFrameEndUserInfoKey` is the frame of the keyboard after the animation
+            that shows the keyboard ends.
+
+            The `CGRect` is wrapped in an `NSValue` object, which allows C structs (e.g.,
+            `CGRect`, `CGPoint`, `CGSize`, etc.) to be stored in collections (e.g., arrays,
+            dictionaries, etc.)
+
+            To unwrap an `NSValue` object, call the method corresponding to the expected type.
+            E.g., if a `CGRect` is expected, call `CGRectValue`
+        */
         let heightToAdd = (notification.userInfo![UIKeyboardFrameEndUserInfoKey]! as! NSValue)
                               .CGRectValue().size.height
 
         self.bottomConstraint.constant += heightToAdd
-
     }
+}
 ```
+
+### References
+* Apple Developer
+    * [userInfo](https://developer.apple.com/reference/foundation/nsnotification/1409222-userinfo)
+* [Object param in addObserver - StackOverflow](http://stackoverflow.com/questions/11643866/what-is-param-for-object-nsnotification-addobserver)
+* [UIKeyboardFrameEndUserInfoKey vs UIKeyboardFrameBeginUserInfoKey - Stack Overflow](http://stackoverflow.com/questions/3332364/uikeyboardframebeginuserinfokey-uikeyboardframeenduserinfokey)
+* [Storing CGRect in collections using NSValue - iOS Developer Tips](http://iosdevelopertips.com/cocoa/storing-cgpoint-cgsize-and-cgrect-in-collections-using-nsvalue.html)
 
 ## Stack Views
 
