@@ -4,12 +4,16 @@
 # Framework
 
 * Fundamentals
+    * [[iOS Delegation]]
     * [[iOS Framework Basics]]
     * [[iOS App Startup]]
     * [[iOS Lifecycle]]
 
 * Performance
     * [[iOS Concurrency]]
+
+* Notifications
+    * [[iOS Notifications]]
 
 ## I/O
 * [[iOS Network Requests]]
@@ -33,6 +37,7 @@
 * [[iOS Images]]
 * [[iOS UISearchBar]]
 * [[iOS UITabBar]]
+* [[iOS UITableView]]
 * [[iOS UIView]]
 
 ## Interaction

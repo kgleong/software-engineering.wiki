@@ -17,6 +17,7 @@
 * [Properties](#properties)
 * [Filter, Map, Reduce](#filter-map-and-reduce)
 * [Regular Expressions](#regular-expressions)
+* [Protocols](#protocols)
 
 ## General References
 * Apple Developer Resources
@@ -1079,6 +1080,13 @@ myArray.filter { $0 % 2 == 0 }
 * Apple Developer
     * [NSRegularExpression](https://developer.apple.com/reference/foundation/nsregularexpression)
 * [NSRange - NSHipster](http://nshipster.com/nsrange/)
+
+## Protocols
+
+### References
+
+* Apple Developer
+    * [Protocols](https://developer.apple.com/library/content/documentation/Swift/Conceptual/Swift_Programming_Language/Protocols.html)
 
 
 
