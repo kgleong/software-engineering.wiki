@@ -1,5 +1,6 @@
 # Auto Layout
 
+* [Keyboard Shortcuts](#keyboard-shortcuts)
 * [Creating Views Programatically with AutoLayout](#Creating-Views-Programatically-with-AutoLayout)
 * [Constraints](#constraints)
 * [Layout guides](#layout-guides)
@@ -10,6 +11,10 @@
 * [Content hugging](#content-hugging)
 * [Notifications](#notifications)
 * [Stack views](#stack-views)
+
+## Keyboard Shortcuts
+
+* `ALT+CMD+=` - aligns frames in interface builder that are misaligned according to their IB constraints.
 
 ## Creating Views Programatically with AutoLayout
 
