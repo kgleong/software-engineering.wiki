@@ -21,8 +21,6 @@ Alamofire.request(.GET, PhotosViewController.PHOTOS_URL)
 }
 ```
 
-### What's the difference between `Any` and `AnyObject`?
-
 ### What is `as [[String: AnyObject]]` for?
 This is an array of dictionaries.
 

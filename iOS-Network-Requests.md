@@ -1,6 +1,30 @@
 # Network Requests in iOS
 
-## Async Network calls
+## `AlamoFire` request
+
+```swift
+// ItemObject is a custom class
+var items: [ItemObject]()
+
+Alamofire.request("http://api.example.com/some-path).responseJSON() {
+    // NSHTTPURLResponse object
+    response in
+
+    // response.result.value is a [String: Any] object
+    // assuming the response contains a JSON array in the "items" field
+    if let itemsResponse = (response.result.value as? [String: Any])?["items"] as? [[String: Any]] {
+        for item in itemsResponse {
+            let itemObject = ItemObject(responseMap: item)
+            self.items.append(repo)
+        }
+    }
+}
+```
+
+### References
+* [AlamoFire - Github Repo](https://github.com/Alamofire/Alamofire)
+
+## `NSURLSession` request
 
 ### Making the network call
 

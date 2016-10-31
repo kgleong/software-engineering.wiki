@@ -18,6 +18,7 @@
 * [Filter, Map, Reduce](#filter-map-and-reduce)
 * [Regular Expressions](#regular-expressions)
 * [Protocols](#protocols)
+* [Any vs AnyObject](#Any-vs-anyobject)
 
 ## General References
 * Apple Developer Resources
@@ -1087,6 +1088,38 @@ myArray.filter { $0 % 2 == 0 }
 
 * Apple Developer
     * [Protocols](https://developer.apple.com/library/content/documentation/Swift/Conceptual/Swift_Programming_Language/Protocols.html)
+
+## Any vs AnyObject
+
+* `AnyObject` - supports instances of any class.
+* `Any` - broader than `AnyObject`, since it includes primitives (e.g., String, Double, Int, etc.)
+
+```swift
+class Foo {}
+struct Bar {}
+var fooClosure = { (aString: String) -> String in return aString }
+
+var anyObjects = [AnyObject]()
+
+anyObjects.append(Foo())
+
+// Structs, primitives, and closures are not classes
+// All of the following raise compiler errors.
+anyObjects.append(Bar())
+anyObjects.append(3.0)
+anyObjects.append(fooClosure)
+
+var anys = [Any]()
+
+// Any applies to classes, primitives, structs, and closures.
+anys.append(Foo())
+anys.append(Bar())
+anys.append(3.0)
+anys.append(fooClosure)
+```
+
+### References
+* [Any vs AnyObject - Mediuum](https://medium.com/@waseemishaq/any-vs-anyobject-in-swift-865a47b0f9ae#.xn1mxv2lv)
 
 
 
