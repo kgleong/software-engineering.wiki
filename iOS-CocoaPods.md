@@ -2,6 +2,31 @@
 
 Search for third party packages at [https://cocoapods.org/](https://cocoapods.org/).
 
+## Adding CocoaPods to an iOS app
+
+* Add a `Podfile` to the root app directory
+    * run `pod init`
+
+```
+# Uncomment this line to define a global platform for your project
+platform :ios, '9.0'
+
+# Uncomment this line if you're using Swift
+use_frameworks!
+
+target 'MyApp' do
+  pod 'Alamofire', '~> 4.0'
+  pod 'AFNetworking', '~> 3.0'
+  pod 'MBProgressHUD', '~> 1.0.0'
+end
+```
+
+* run `pod install`
+
+### References
+
+* [Using CocoaPods](https://guides.cocoapods.org/using/using-cocoapods.html)
+
 ## Creating a Pod
 
 ```bash

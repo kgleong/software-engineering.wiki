@@ -35,6 +35,7 @@
     * [[iOS Visual Format Language]]
 * [[iOS Fonts]]
 * [[iOS Images]]
+* [[iOS Settings Screen]]
 * [[iOS UISearchBar]]
 * [[iOS UITabBar]]
 * [[iOS UITableView]]
