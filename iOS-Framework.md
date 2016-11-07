@@ -46,6 +46,9 @@
 * [[iOS Gesture Recognizers]]
 * [[iOS Animations]]
 
+## Preferences
+* [[iOS User Preferences]]
+
 ## Publish
 * [[iOS Publish App]]
 
