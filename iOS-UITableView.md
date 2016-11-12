@@ -7,6 +7,41 @@ A view controller at a minimum must adhere to the `UITableViewDelegate` and `UIT
 ```swift
 ```
 
+## Pull to refresh
+
+`UIRefreshControl`s are designed to work only with `UITableView`s or `UITableViewController`s.
+
+```swift
+import UIKit
+
+class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
+    @IBOutlet weak var tableView: UITableView!
+
+    var refreshControl = UIRefreshControl()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        /*
+            A UIRefreshControl sends a `valueChanged` event to signal
+            when a refresh should occur.
+        */
+        refreshControl.addTarget(self, action: #selector(ViewController.refresh), for: .valueChanged)
+        tableView.addSubview(refreshControl)
+    }
+
+    @objc private func refresh() {
+        ...
+        // Hide refresh control
+        if refreshControl.isRefreshing {
+            refreshControl.endRefreshing()
+        }
+    }
+```
+
+### References
+* [Pull to refresh - Andrew Bancroft](https://www.andrewcbancroft.com/2015/03/17/basics-of-pull-to-refresh-for-swift-developers/#regular-view-controller)
+
 ## Dynamic cell height
 
 To allow AutoLayout to dynamically size `UITableViewCell` instances, the following two lines are necessary in a view controller.
