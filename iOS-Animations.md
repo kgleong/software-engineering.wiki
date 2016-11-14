@@ -1,5 +1,11 @@
 # Animations
 
+## Animated `UIImage`s
+
+### References
+
+* [Programming animated UIImageView](http://www.appcoda.com/ios-programming-animation-uiimageview/)
+
 ## Spring Damping
 
 ```swift

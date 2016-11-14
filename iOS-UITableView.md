@@ -7,6 +7,8 @@ A view controller at a minimum must adhere to the `UITableViewDelegate` and `UIT
 ```swift
 ```
 
+## Infinite scroll
+
 ## Pull to refresh
 
 `UIRefreshControl`s are designed to work only with `UITableView`s or `UITableViewController`s.
