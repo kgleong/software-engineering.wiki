@@ -16,6 +16,7 @@
     * [[iOS Notifications]]
 
 ## I/O
+* [[iOS Network Connectivity]]
 * [[iOS Network Requests]]
 
 ## Third party Libraries
