@@ -6,6 +6,34 @@
 
 * [Programming animated UIImageView](http://www.appcoda.com/ios-programming-animation-uiimageview/)
 
+## Keyframe Animations
+
+```swift
+UIView.animateKeyframes(withDuration: 2, delay: 0, options: [.repeat, .autoreverse, .calculationModePaced], animations: {
+        UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0) {
+            spinner.transform = CGAffineTransform(rotationAngle: CGFloat(M_PI * 2)/3)
+            spinner.backgroundColor = UIColor.blue
+        }
+        UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0) {
+            spinner.transform = CGAffineTransform(rotationAngle: 2*CGFloat(M_PI * 2)/3)
+            spinner.backgroundColor = UIColor.green
+        }
+        UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0) {
+            spinner.transform = CGAffineTransform(rotationAngle: CGFloat(M_PI * 2))
+            spinner.backgroundColor = UIColor.red
+        }
+    }, completion: nil)
+```
+
+### References
+* [KeyFrame Animations - Mathew Sanders](http://mathewsanders.com/animations-in-swift-part-two/)
+
+
+##
+### References
+* [KeyFrame Animations - Mathew Sanders](http://mathewsanders.com/animations-in-swift-part-two/)
+* [Complex loading animation in Swift - Ray Wenderlich](https://www.raywenderlich.com/102590/how-to-create-a-complex-loading-animation-in-swift)
+
 ## Spring Damping
 
 ```swift
