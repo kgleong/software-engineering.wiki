@@ -70,4 +70,5 @@
 # Languages
 * [Swift](Swift) - Basics of the Swift language.
     * [[Advanced Swift]]
+    * [[Swift Regular Expressions]]
 * [[Objective C]]
