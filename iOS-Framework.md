@@ -24,6 +24,9 @@
 * [[iOS Third Party Libraries]] - A list of popular libraries
 * [[iOS CocoaPods]]
 
+## Persistence
+* [[iOS User Preferences]]
+
 ## Controllers
 
 * [[iOS View Controllers]]
@@ -32,16 +35,23 @@
 
 ## User Interface
 
-* [[iOS UIScrollView]]
 * [[iOS Auto Layout]]
     * [[iOS Visual Format Language]]
+* [[iOS Custom Views]]
 * [[iOS Fonts]]
 * [[iOS Images]]
 * [[iOS Settings Screen]]
+
+### `UIKit`
+
+* [[iOS UIImageView]]
+* [[iOS UIPopoverPresentationController]]
+* [[iOS UIScrollView]]
 * [[iOS UISearchBar]]
 * [[iOS UITabBar]]
 * [[iOS UITableView]]
 * [[iOS UIView]]
+* [[iOS UIViewController Transitions]]
 
 ## Interaction
 
@@ -50,6 +60,9 @@
 
 ## Preferences
 * [[iOS User Preferences]]
+
+## Security
+* [[iOS Secrets]]
 
 ## Publish
 * [[iOS Publish App]]
