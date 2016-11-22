@@ -16,6 +16,7 @@
     * [[iOS Notifications]]
 
 ## I/O
+
 * [[iOS Network Connectivity]]
 * [[iOS Network Requests]]
 
@@ -25,7 +26,12 @@
 * [[iOS CocoaPods]]
 
 ## Persistence
+
 * [[iOS User Preferences]]
+
+## URL handling
+
+* [[iOS Handling URLs]]
 
 ## Controllers
 
@@ -39,10 +45,11 @@
     * [[iOS Visual Format Language]]
 * [[iOS Custom Views]]
 * [[iOS Fonts]]
+* [[iOS Formatting Text]]
 * [[iOS Images]]
 * [[iOS Settings Screen]]
 
-### `UIKit`
+### UI Classes
 
 * [[iOS UIImageView]]
 * [[iOS UIPopoverPresentationController]]
