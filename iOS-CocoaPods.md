@@ -57,6 +57,7 @@ Use the following convention when versioning: `MAJOR.MINOR.PATCH`
 
 1. Make changes
 1. Update version in `.podspec` file.
+1. Run `pod lib lint` to run the linter on the local changes.
 1. Commit changes and tag commit with `git tag <version>`
 1. Push tag and commit to remote:
     * `git push origin master`
