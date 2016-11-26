@@ -6,6 +6,7 @@
 * Fundamentals
     * [[iOS Build Process]]
     * [[iOS Delegation]]
+    * [[iOS Design Patterns]]
     * [[iOS Framework Basics]]
     * [[iOS App Startup]]
     * [[iOS Lifecycle]]
