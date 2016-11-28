@@ -59,3 +59,5 @@ UIView.animateKeyframes(withDuration: 2, delay: 0, options: [.repeat, .autorever
 
 ## References
 * [iOS Animation Tutorial](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwjpgYzmucHPAhUC5mMKHTuvARIQFggcMAA&url=https%3A%2F%2Fwww.raywenderlich.com%2F113674%2Fios-animation-tutorial-getting-started&usg=AFQjCNECnZZGDO4AIkDf0kw-MLc-WyHNGg&bvm=bv.134495766,d.cGc)
+* [Animations Explained - Obj C IO](https://www.objc.io/issues/12-animations/animations-explained/)
+* [Intro to CA Layers - Ray Wenderlich](https://www.raywenderlich.com/2502/calayers-tutorial-for-ios-introduction-to-calayers-tutorial)
