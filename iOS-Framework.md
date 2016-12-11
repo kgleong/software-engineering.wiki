@@ -26,6 +26,7 @@
 
 * [[iOS Third Party Libraries]] - A list of popular libraries
 * [[iOS CocoaPods]]
+* [[iOS RxSwift]]
 
 ## Persistence
 
@@ -69,6 +70,7 @@
 
 ## Graphics
 * [[iOS Drawing]]
+* [[iOS CALayer]]
 
 ## Preferences
 * [[iOS User Preferences]]
