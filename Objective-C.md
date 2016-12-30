@@ -1,5 +1,8 @@
 # Objective C
 
+## Initializers
+
+
 ## Properties
 
 ```objective-c
@@ -19,6 +22,12 @@
 ```
 
 The `@synthesize` keyword in the `.m` file is implied, and automatically generates setters and getters for each property.
+
+Similarly, the following attributes can be assigned to instance variables if the `@property` directive is not used:
+
+```objective-c
+@implementation
+```
 
 ## Constants
 
@@ -42,7 +51,7 @@ extern NSString const *PERSON_ADDRESS_KEY;
 @property (nonatomic, strong) NSString *name;
 @property (nonatomic, strong) Address *address;
 
-+ (Person*) initFromDictionary:(NSDictionary*) dict;
+- (id)initWithDictionary:(NSDictionary*) dict;
 
 @end
 ```
@@ -57,13 +66,22 @@ Implementation:
 NSString const *PERSON_NAME_KEY = @"name";
 NSString const *PERSON_ADDRESS_KEY = @"address";
 
-+ (Person*)initFromDictionary:(NSDictionary *)dict {
-    Person *person = [[Person alloc] init];
+- (id)initWithDictionary:(NSDictionary *)dict {
+    self = [super init];
 
-    person.name = dict[PERSON_NAME_KEY];
-    person.address = dict[PERSON_ADDRESS_KEY];
+    // Returns false if self is nil.
+    if(self) {
+        self.name = dict[PERSON_NAME_KEY];
+        self.address = dict[PERSON_ADDRESS_KEY];
+    }
 
-    return person;
+    return self;
+}
+
+- (NSString *)description {
+    NSArray* personDetails = @[self.name, self.address.description];
+
+    return [personDetails componentsJoinedByString:@"\n"];
 }
 @end
 ```
