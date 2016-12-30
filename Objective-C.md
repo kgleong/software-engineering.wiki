@@ -2,6 +2,20 @@
 
 ## Initializers
 
+### `id`
+
+The `id` type is a pointer to any Objective-C class, which must respond to `retain` and `release` messages.
+
+### `new` keyword
+
+The `new` keyword can be used instead of `alloc` and `init`.
+
+```objective-c
+[MyClass new]; // equivalent to [[MyClass alloc] init]
+```
+
+### References
+* [What does id mean - StackOverflow](http://stackoverflow.com/questions/7987060/what-is-the-meaning-of-id)
 
 ## Properties
 
@@ -21,13 +35,25 @@
 @end
 ```
 
+
 The `@synthesize` keyword in the `.m` file is implied, and automatically generates setters and getters for each property.
+
+### Instance Variables
 
 Similarly, the following attributes can be assigned to instance variables if the `@property` directive is not used:
 
 ```objective-c
 @implementation
+    NSString __weak *someText;
+    NSString __strong *otherText; // ivars are strong by default.
+@end
 ```
+
+The `atomic` keyword is not supported for instance variables.  Thread safety must be manually managed using locks.  E.g., the `@synchronized` directive.
+
+### References
+
+* [Atomic and non-Atomic attributes - StackOverflow](http://stackoverflow.com/questions/588866/whats-the-difference-between-the-atomic-and-nonatomic-attributes)
 
 ## Constants
 
