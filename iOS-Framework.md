@@ -32,6 +32,7 @@
 ## Persistence
 
 * [[iOS User Preferences]]
+* [[iOS Core Data]]
 
 ## URL handling
 
