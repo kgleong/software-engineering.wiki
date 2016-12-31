@@ -44,8 +44,10 @@ Similarly, the following attributes can be assigned to instance variables if the
 
 ```objective-c
 @implementation
-    NSString __weak *someText;
-    NSString __strong *otherText; // ivars are strong by default.
+
+NSString __weak *someText;
+NSString __strong *otherText; // ivars are strong by default.
+
 @end
 ```
 
@@ -71,8 +73,8 @@ Header file:
 
     constants are not namespaced in Objective-C.
  */
-extern NSString const *PERSON_NAME_KEY;
-extern NSString const *PERSON_ADDRESS_KEY;
+extern NSString* const PERSON_NAME_KEY;
+extern NSString* const PERSON_ADDRESS_KEY;
 
 @property (nonatomic, strong) NSString *name;
 @property (nonatomic, strong) Address *address;
@@ -89,8 +91,8 @@ Implementation:
 
 @implementation Person
 
-NSString const *PERSON_NAME_KEY = @"name";
-NSString const *PERSON_ADDRESS_KEY = @"address";
+NSString* const PERSON_NAME_KEY = @"name";
+NSString* const PERSON_ADDRESS_KEY = @"address";
 
 - (id)initWithDictionary:(NSDictionary *)dict {
     self = [super init];
@@ -114,6 +116,7 @@ NSString const *PERSON_ADDRESS_KEY = @"address";
 
 ### References
 * [const keyword positioning - StackOverflow](http://stackoverflow.com/questions/2082799/significance-of-const-keyword-positioning-in-variable-declarations)
+* [const keyword positioning with NSString - StackOverflow](http://stackoverflow.com/questions/6828831/sending-const-nsstring-to-parameter-of-type-nsstring-discards-qualifier)
 
 ## References
 * Apple Developer
