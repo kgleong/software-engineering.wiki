@@ -1,5 +1,13 @@
 # Core Data
 
+## Core Data Objects
+
+### `NSManagedObjectModel`
+
+### `NSPersistentStoreCoordinator`
+
+### `NSEntityDescription`
+
 ## References
 
 * Apple Developer
