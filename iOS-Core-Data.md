@@ -8,6 +8,8 @@
 
 ### `NSEntityDescription`
 
+### `NSFetchRequest`
+
 ## References
 
 * Apple Developer
