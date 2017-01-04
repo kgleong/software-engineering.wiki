@@ -8,7 +8,17 @@
 
 ### `NSEntityDescription`
 
+Describes an entity, which includes its attributes and relationships.
+
+Each `NSEntityDescription` is associated with multiple `NSPropertyDescription` objects, each which define the properties for an entity.
+
+Properties are are to entities what instance variables are to classes.
+
+Relationships are defined by `NSRelationshipDescription : NSPropertyDescription` objects, which are also associated with an entity.
+
 ### `NSManagedObjectModel`
+
+Contains a collection of entities.
 
 ### `NSPersistentStoreCoordinator`
 

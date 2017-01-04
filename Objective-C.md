@@ -1,4 +1,9 @@
-# Objective C
+# Objective-C
+
+## Objective-C runtime
+
+### References
+* [Understanding objective-c runtime - cocoasamurai](http://cocoasamurai.blogspot.com/2010/01/understanding-objective-c-runtime.html)
 
 ## Initializers
 
