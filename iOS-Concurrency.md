@@ -1,6 +1,4 @@
 # Concurrency
-* [Grand Central Dispatch](#grand-central-dispatch)
-* [Async Network Calls](#async-network-calls)
 
 ## Grand Central Dispatch
 
