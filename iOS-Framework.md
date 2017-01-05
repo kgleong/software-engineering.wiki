@@ -66,6 +66,9 @@
 * [[iOS UIView]]
 * [[iOS UIViewController Transitions]]
 
+## Internationalization and Localization
+* [[iOS Internationalization and Localization]]
+
 ## Interaction
 
 * [[iOS Gesture Recognizers]]

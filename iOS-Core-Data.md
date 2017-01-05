@@ -46,7 +46,19 @@
     NSError *error = nil;
 
     /**
-        Adds a new store to the persistent store coordinator.
+        Include this to disable Write-Ahead Logging (WAL), which is the default
+        for SQLite in iOS.
+
+        Disabling WAL saves all changes to the *.sqlite file, which can then
+        be read by a SQLite viewer.
+
+        If viewing the SQLite DB via a viewer is not necessary, then comment
+        out the line below.
+     */
+    NSDictionary *options = @{NSSQLitePragmasOption: @{@"journal_mode": @"DELETE"}};
+
+    /**
+     Adds a new store to the persistent store coordinator.
      */
     NSPersistentStore *store =
         [
@@ -56,7 +68,7 @@
             configuration:nil
             URL:storeUrl // Store file location
             // Dictionary specifying options.  E.g., read-only.
-            options:nil
+            options:options
             error : &error
         ];
 
@@ -122,6 +134,14 @@ When a context needs to be accessed on a different thread than it is meant to ru
 ### `NSFetchRequest`
 
 ### `NSFetchedRequestController`
+
+### Viewing SQL Debug Statements
+
+Add the following to the launch arguments for the debug `-com.apple.CoreData.SQLDebug 3`.
+
+The higher the number, the more verbose the logging level.  Values range from 1 to 3.
+
+Launch arguments can be found via **Product > Scheme > Edit Scheme**
 
 ## References
 
