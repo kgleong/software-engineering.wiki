@@ -13,7 +13,7 @@
     * [[iOS Lifecycle]]
     * [[iOS Using Both Swift and Objective C]]
 
-* Performance
+* Concurrency
     * [[iOS Concurrency]]
 
 * Notifications

@@ -26,6 +26,9 @@
     * [Swift Standard Library Reference - Apple Developer](https://developer.apple.com/library/mac/documentation/General/Reference/SwiftStandardLibraryReference/index.html)
 * [Understanding Swift - Codepath](https://guides.codepath.com/ios/Understanding-Swift)
 
+**Videos**
+* [Protocol Oriented Programming with Swift - WWDC 2015](https://www.youtube.com/watch?v=g2LwFZatfTI)
+
 ## Constants and Variables
 
 ```swift
@@ -646,10 +649,12 @@ numList.sort() { $0 > $1 }
 ```swift
 ```
 
-#### Non Escaping Closures
+#### Non Escaping and Escaping Closures
 
 The `@noescape` annotation before a parameter of some closure type informs the compiler that the closure being passed in
 can be garbage collected after the function exits.
+
+As of Swift 3, `@noescape` is the default.
 
 This allows the compiler to make optimizations, and also prohibits the closure from being assigned to a variable outside of the
 function scope.
@@ -667,9 +672,16 @@ func callClosure(@noescape closure: (Int) -> Int) -> Int{
 
 **When would a closure need to allowed to escape from the function scope?**
 
-Sometimes, methods that register asynchronous callbacks require a closure, which is saved until completion of a task.
+A closure can be annoted with `@escaping` if it may need to outlive the function call.
 
-Once the task has been completed, the saved closure is executed.
+This may need to happen if:
+
+* The closure is registered as part of an asynchronous callback.
+* The closure is stored as an instance variable or global variable that outlives the current scope.
+
+##### References
+
+* [Nonescaping and Escaping Closures - Swift Unboxed](https://swiftunboxed.com/lang/closures-escaping-noescape-swift3/)
 
 #### Autoclosures
 

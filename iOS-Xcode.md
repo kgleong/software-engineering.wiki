@@ -12,7 +12,7 @@
 |**⌘ ↑**|Go to related file|
 |**⌘ ←**|Go back to previous file in history|
 |**⌘ →**|Go to next file in history|
-|**⌥ ⌘ ^ + Left click**|Open editor focus dialog chooser for selected file|
+|**⌥ ⌘ ⇧ click**|Open editor focus dialog chooser for selected file|
 |**⌘ ⇧ o**|Open file|
 
 ## Targets, Projects, Workspaces

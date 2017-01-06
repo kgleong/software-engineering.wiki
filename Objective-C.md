@@ -119,6 +119,36 @@ NSString* const PERSON_ADDRESS_KEY = @"address";
 @end
 ```
 
+## Categories and Extensions
+
+A category allows a class to be modularized into separate files.
+
+Each category contains a header and implementation file, and must be imported by clients in addition to importing the header for the original class.
+
+Extensions can only be added to a class's implementation `.m` file.
+
+Extensions allow the addition of private variables and properties, and are syntatically equivalent to categories, but without the category name.
+
+```objective-c
+@interface MyClass : NSObject
+
+// Only allows clients to read this property.
+@property(readonly) NSString *myString;
+
+@end
+
+// Extension definition. Note the blank category name.
+@interface MyClass()
+
+// Exposes a writable property to the implementation only.
+@property(readwrite) NSString *myString;
+
+@end
+
+@implementation MyClass
+@end
+```
+
 ### References
 * [const keyword positioning - StackOverflow](http://stackoverflow.com/questions/2082799/significance-of-const-keyword-positioning-in-variable-declarations)
 * [const keyword positioning with NSString - StackOverflow](http://stackoverflow.com/questions/6828831/sending-const-nsstring-to-parameter-of-type-nsstring-discards-qualifier)
