@@ -153,6 +153,43 @@ Extensions allow the addition of private variables and properties, and are synta
 * [const keyword positioning - StackOverflow](http://stackoverflow.com/questions/2082799/significance-of-const-keyword-positioning-in-variable-declarations)
 * [const keyword positioning with NSString - StackOverflow](http://stackoverflow.com/questions/6828831/sending-const-nsstring-to-parameter-of-type-nsstring-discards-qualifier)
 
+## Blocks
+
+```objective-c
+@interface Block : NSObject
+- (void)doSomething;
+@end
+
+@implementation Block
+
+- (void)doSomething {
+    // Define myBlock variable of type block.
+    NSString* (^myBlock)(NSString *, int) = ^(NSString* myString, int repeatCount) {
+        NSMutableString *result = [[NSMutableString alloc] init];
+
+        // Repeats myString n times.
+        for(int i = 0; i < repeatCount; i++) {
+            [result appendString:myString];
+        }
+
+        return result;
+    };
+
+    // Prints foofoofoofoofoo
+    NSLog(@"myBlock result: %@", myBlock(@"foo", 5));
+
+    // Prints barbarbarbarbar
+    [self runBlock:myBlock];
+}
+
+
+- (void)runBlock: (NSString* (^)(NSString *, int)) someBlock {
+    NSLog(@"%@", someBlock(@"bar", 5));
+}
+@end
+```
+
+
 ## References
 * Apple Developer
     * [Introduction to Objective C](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)
