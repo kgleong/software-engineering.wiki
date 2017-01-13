@@ -20,6 +20,7 @@ Changing the frame may also update these dependent properties as well.
 
 
 **Center**
+A `CGPoint` that represents the center of view with respect to the parent's coordinate system.
 
 ### References
 
@@ -27,6 +28,7 @@ Changing the frame may also update these dependent properties as well.
 * [Understanding UIScrollView and Bounds - Oleb.net](https://oleb.net/blog/2014/04/understanding-uiscrollview/)
 * [You Probably don't understand frames and bounds - Ash Furrow](https://ashfurrow.com/blog/you-probably-dont-understand-frames-and-bounds/)
 * [Core Animation - Google books](https://books.google.com/books?id=OUFsAQAAQBAJ&pg=PT50&lpg=PT50&dq=frame+bounds+computed+property+ios&source=bl&ots=kSpy8wFN4B&sig=Z3XCjNvnkHK71v7ODlHAWGZevck&hl=en&sa=X&ved=0ahUKEwj6vuWm1L_RAhVLjFQKHSOKBZEQ6AEIPDAF#v=onepage&q=frame%20bounds%20computed%20property%20ios&f=false)
+* [Whats the different between frame and bounds - StackOverflow](http://stackoverflow.com/questions/1210047/cocoa-whats-the-difference-between-the-frame-and-the-bounds)
 
 
 ## Initializers
