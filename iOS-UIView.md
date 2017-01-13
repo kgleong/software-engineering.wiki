@@ -2,15 +2,31 @@
 
 ## Positiong properties
 
-|Name|Description|Example|
-|----|-----------|-------|
-|`frame`|Origin and position relative to its parent|`CGRectMake(10, 10, 320, 480)` - Origin: `(10, 10)` with width `320` and height `480`|
-|`bounds`|Same as frame, except the origin is always `(0, 0)`. Usually used when the origin is not needed/relevant to the task being performed.  Subviews can also be clipped by a parent view's bounds to prevent overflow.|`CGRectMake(0, 0, 320, 480)`|
-|`center`|Recommended way to reposition views.|`view.center = CGPointMake(100, 100)`|
+**CGRect**
+* A struct containing the following sub structs:
+    * **Origin** - A `CGPoint` representing the top left corner of a frame or bounds.
+    * **Size** - A `CGSize` struct representing the width and length.
+
+**Frame**
+Describes the minimal bounding box for the view with respect to the parent view's coordinate system.  This also takes into account any transformations (e.g., rotation, scaling) that have been applied.
+
+This is a computed property.
+
+Calculated using the `bounds`, `position`, and `transform`.
+
+Changing the frame may also update these dependent properties as well.
+
+**Bounds**
+
+
+**Center**
 
 ### References
 
 * [How to center a subview - StackOverflow](http://stackoverflow.com/questions/11251988/how-to-center-a-subview-of-uiview)
+* [Understanding UIScrollView and Bounds - Oleb.net](https://oleb.net/blog/2014/04/understanding-uiscrollview/)
+* [You Probably don't understand frames and bounds - Ash Furrow](https://ashfurrow.com/blog/you-probably-dont-understand-frames-and-bounds/)
+* [Core Animation - Google books](https://books.google.com/books?id=OUFsAQAAQBAJ&pg=PT50&lpg=PT50&dq=frame+bounds+computed+property+ios&source=bl&ots=kSpy8wFN4B&sig=Z3XCjNvnkHK71v7ODlHAWGZevck&hl=en&sa=X&ved=0ahUKEwj6vuWm1L_RAhVLjFQKHSOKBZEQ6AEIPDAF#v=onepage&q=frame%20bounds%20computed%20property%20ios&f=false)
 
 
 ## Initializers
