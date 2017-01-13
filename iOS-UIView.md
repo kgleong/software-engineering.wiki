@@ -16,6 +16,12 @@ Calculated using the `bounds`, `position`, and `transform`.
 
 Changing the frame may also update these dependent properties as well.
 
+According to Apple's documentation on the [frame property](https://developer.apple.com/reference/uikit/uiview/1622621-frame), be wary of the `view.frame` property when transforms are applied.
+
+If transformations may be applied to a view, then it's better to reference the center and bounds when repositioning the view.
+
+This is because the `frame` property is undefined after a non-identity transformation is applied.
+
 **Bounds**
 
 
