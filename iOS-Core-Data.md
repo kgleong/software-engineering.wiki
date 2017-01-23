@@ -143,6 +143,11 @@ The higher the number, the more verbose the logging level.  Values range from 1 
 
 Launch arguments can be found via **Product > Scheme > Edit Scheme**
 
+## Making changes to Core Data Models
+
+### References
+* [Lightweight core data migration - Ray Wenderlich](https://www.raywenderlich.com/27657/how-to-perform-a-lightweight-core-data-migration)
+
 ## References
 
 * Apple Developer
