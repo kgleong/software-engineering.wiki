@@ -106,6 +106,24 @@ func onNowPlayingComplete(data: NSData?, response: NSURLResponse?, error: NSErro
 ```
 
 ### Making an exception for App Transport Security (ATS)
+```
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSExceptionDomains</key>
+    <dict>
+        <key>127.0.0.1</key>
+        <dict>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key>
+            <true/>
+        </dict>
+        <key>localhost</key>
+        <dict>
+            <key>NSExceptionAllowsInsecureHTTPLoads</key>
+            <true/>
+        </dict>
+    </dict>
+</dict
+```
 
 ### References
 * Grok Swift

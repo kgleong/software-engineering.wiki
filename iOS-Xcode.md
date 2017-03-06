@@ -6,7 +6,7 @@
 |--------|------|
 |**⇧ ⌘ J**|Jump to the current file in the Project navigator|
 |**⌘ 1**|Jump to Project navigator.  Use other numbers to jump to corresponding panels in the left sidebar|
-|**⌥ ⌘  ,**|Open file in assistant editor|
+|**⌥ ⌘ ,**|Open file in assistant editor|
 |**⌘ ↩**|Hide assistant editor|
 |**⌘ J**|Open editor focus dialog chooser|
 |**⌘ ↑**|Go to related file|
@@ -14,6 +14,8 @@
 |**⌘ →**|Go to next file in history|
 |**⌥ ⌘ ⇧ click**|Open editor focus dialog chooser for selected file|
 |**⌘ ⇧ o**|Open file|
+|**⌘ 0**|Hide project navigator|
+|**⌥ ⌘ O**|Hide utilities navigator|
 
 ## Targets, Projects, Workspaces
 
@@ -26,4 +28,5 @@
 ### References
 
 * [Target vs. Project vs. Workspace - Stack Overflow](http://stackoverflow.com/questions/21631313/xcode-project-vs-xcode-workspace-differences)
+* [How to setup dev and prod targets - App Coda](http://www.appcoda.com/using-xcode-targets/)
 

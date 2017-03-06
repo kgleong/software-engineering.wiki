@@ -18,6 +18,7 @@ target 'MyApp' do
   pod 'Alamofire', '~> 4.0'
   pod 'AFNetworking', '~> 3.0'
   pod 'MBProgressHUD', '~> 1.0.0'
+  pod 'SwiftLint'
 end
 ```
 
