@@ -13,4 +13,5 @@ Swift and Objective-C both use LLVM to compile to native code.  Both run on the 
 ## References
 
 * [Build process of an iOS app - StackOverflow](http://stackoverflow.com/questions/23534647/what-is-the-exact-build-process-of-an-ios-app-in-xcode)
-
+* Apple Developer
+    * [Build Reference](http://help.apple.com/xcode/mac/8.0/#/itcaec37c2a6) - A list of environment variables available during the build process.
